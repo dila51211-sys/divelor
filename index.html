@@ -4,354 +4,308 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>VELOR | Joyería y accesorios</title>
-  <meta name="description" content="Descubre la colección de manillas VELOR.">
+  <title>VELOR | Manillas</title>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
-
   <style>
     :root {
-      --black: #11100e;
-      --dark: #191714;
-      --gold: #c5a46d;
-      --cream: #f4f0e8;
-      --muted: #a9a198;
+      --black: #10100f;
+      --gold: #c6a76b;
+      --cream: #f5f1e9;
+      --muted: #aaa397;
     }
 
     * { box-sizing: border-box; }
+
     body {
       margin: 0;
-      background: var(--cream);
-      color: var(--black);
-      font-family: 'Montserrat', sans-serif;
-    }
-    button, input, textarea { font: inherit; }
-    button { cursor: pointer; }
-
-    header {
       background: var(--black);
       color: var(--cream);
-      padding: 24px 7%;
+      font-family: Georgia, "Times New Roman", serif;
+    }
+
+    header {
+      padding: 25px 7%;
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      border-bottom: 1px solid #806b48;
+      align-items: center;
+      border-bottom: 1px solid #39342b;
     }
+
     .logo {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 38px;
-      letter-spacing: 9px;
       color: var(--gold);
+      font-size: 30px;
+      letter-spacing: 8px;
     }
-    .tagline {
-      font-size: 9px;
-      letter-spacing: 4px;
-      color: #ddd2bf;
-      margin-top: 3px;
-    }
-    .admin-link {
-      background: transparent;
-      border: 1px solid var(--gold);
-      color: var(--gold);
-      padding: 10px 16px;
-      font-size: 10px;
+
+    nav a {
+      color: var(--cream);
+      text-decoration: none;
+      margin-left: 20px;
+      font-size: 13px;
       letter-spacing: 2px;
     }
 
     .hero {
-      background: var(--black);
-      color: var(--cream);
-      text-align: center;
-      padding: 85px 20px 95px;
-    }
-    .hero small {
-      color: var(--gold);
-      letter-spacing: 5px;
-      font-size: 10px;
-    }
-    .hero h1 {
-      font-family: 'Cormorant Garamond', serif;
-      font-weight: 400;
-      font-size: clamp(48px, 8vw, 88px);
-      margin: 20px 0;
-    }
-    .hero p {
-      color: #c8c0b5;
-      font-size: 12px;
-      letter-spacing: 2px;
-    }
-
-    main { max-width: 1200px; margin: auto; padding: 55px 22px; }
-    .section-heading { text-align: center; margin-bottom: 35px; }
-    .section-heading h2 {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 43px;
-      font-weight: 500;
-      margin: 0 0 8px;
-    }
-    .section-heading p { color: #777; font-size: 11px; letter-spacing: 2px; }
-
-    .search {
-      display: block;
-      width: min(100%, 420px);
-      margin: 0 auto 35px;
-      padding: 14px;
-      border: 1px solid #d4c9b7;
-      background: transparent;
-      outline: none;
-    }
-    .grid {
+      min-height: 360px;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      place-items: center;
+      text-align: center;
+      padding: 70px 20px;
+      background: linear-gradient(135deg, #171613, #29251d);
+    }
+
+    .hero h1 {
+      font-size: clamp(42px, 8vw, 76px);
+      letter-spacing: 10px;
+      color: var(--gold);
+      font-weight: normal;
+      margin: 0 0 15px;
+    }
+
+    .hero p {
+      color: #d5cbb9;
+      letter-spacing: 3px;
+      font-size: 12px;
+    }
+
+    .section {
+      padding: 55px 7%;
+    }
+
+    .section h2 {
+      text-align: center;
+      color: var(--gold);
+      font-weight: normal;
+      letter-spacing: 5px;
+      margin-bottom: 35px;
+    }
+
+    #products {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 25px;
     }
+
     .product {
-      background: white;
-      border: 1px solid #e9e2d7;
+      background: #1b1a17;
+      border: 1px solid #39342b;
+      padding: 15px;
     }
+
     .product img {
       width: 100%;
-      height: 260px;
+      height: 230px;
       object-fit: cover;
-      background: #e7e1d7;
-      display: block;
+      background: #29251d;
     }
-    .product-info { padding: 19px; }
-    .product-info h3 {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 25px;
-      font-weight: 600;
-      margin: 0 0 8px;
-    }
-    .description { color: #777; font-size: 12px; line-height: 1.7; min-height: 38px; }
-    .price { color: #987746; font-weight: 600; margin: 15px 0 8px; }
-    .stock { font-size: 10px; letter-spacing: 1px; color: #777; }
-    .empty { text-align: center; color: #777; padding: 45px 10px; grid-column: 1/-1; }
 
-    footer {
-      background: var(--black);
-      color: #bdb3a5;
-      text-align: center;
-      padding: 45px 20px;
-      font-size: 11px;
-      line-height: 2;
-    }
-    footer strong {
+    .product h3 {
       color: var(--gold);
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 28px;
-      letter-spacing: 5px;
+      font-weight: normal;
+      letter-spacing: 1px;
     }
 
-    .modal {
-      display: none;
-      position: fixed;
-      inset: 0;
-      z-index: 10;
-      background: #000b;
-      overflow-y: auto;
-      padding: 25px 12px;
+    .product p {
+      color: #c6bfb2;
+      font-family: Arial, sans-serif;
+      font-size: 13px;
+      line-height: 1.6;
     }
-    .modal-box {
-      background: var(--cream);
-      max-width: 650px;
-      margin: 25px auto;
-      padding: 28px;
+
+    .price {
+      color: var(--cream);
+      font-size: 19px;
     }
-    .modal-box h2 {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 34px;
-      margin-top: 0;
+
+    .stock {
+      color: var(--muted);
+      font: 12px Arial, sans-serif;
     }
-    .field { margin-bottom: 14px; }
-    .field label {
-      display: block;
-      font-size: 10px;
+
+    button {
+      background: var(--gold);
+      color: #171510;
+      border: 0;
+      padding: 11px 17px;
+      cursor: pointer;
+      font-family: Arial, sans-serif;
       letter-spacing: 1px;
-      margin-bottom: 7px;
+      margin: 5px 3px 5px 0;
     }
-    .field input, .field textarea {
-      width: 100%;
-      padding: 12px;
-      border: 1px solid #d4c9b7;
-      background: white;
-      outline: none;
-    }
-    .field textarea { min-height: 75px; resize: vertical; }
-    .gold-button {
-      background: var(--black);
+
+    button.secondary {
+      background: transparent;
       color: var(--gold);
       border: 1px solid var(--gold);
-      padding: 13px 18px;
-      margin: 5px 5px 5px 0;
-      font-size: 10px;
-      letter-spacing: 1px;
     }
-    .plain-button {
-      background: transparent;
-      border: 1px solid #aaa;
-      padding: 12px 16px;
-      margin: 5px;
-      font-size: 10px;
+
+    input, textarea {
+      width: 100%;
+      padding: 12px;
+      margin: 7px 0 15px;
+      background: #171613;
+      border: 1px solid #514735;
+      color: white;
+      font: 14px Arial, sans-serif;
     }
+
+    label {
+      color: var(--gold);
+      font: 13px Arial, sans-serif;
+    }
+
+    .admin {
+      max-width: 750px;
+      margin: 30px auto;
+      padding: 25px;
+      background: #1b1a17;
+      border: 1px solid #39342b;
+    }
+
+    .hidden { display: none; }
+
+    .message {
+      color: var(--gold);
+      font: 13px Arial, sans-serif;
+      overflow-wrap: anywhere;
+      line-height: 1.5;
+      margin: 12px 0;
+    }
+
     .admin-product {
-      border-top: 1px solid #d4c9b7;
-      padding: 13px 0;
-      display: flex;
-      justify-content: space-between;
-      gap: 10px;
-      align-items: center;
+      padding: 13px;
+      border-bottom: 1px solid #39342b;
+      font: 14px Arial, sans-serif;
+    }
+
+    footer {
+      text-align: center;
+      padding: 35px 15px;
+      border-top: 1px solid #39342b;
+      color: var(--muted);
+      letter-spacing: 3px;
       font-size: 12px;
     }
-    .admin-product button { margin: 3px; }
-    .notice { font-size: 12px; line-height: 1.6; color: #725c3d; }
-    .hidden { display: none !important; }
 
-    @media(max-width: 550px) {
-      header { padding: 18px 5%; }
-      .logo { font-size: 30px; letter-spacing: 6px; }
-      .admin-link { padding: 9px; }
-      .hero { padding: 65px 15px; }
-      .product img { height: 230px; }
-      .modal-box { padding: 20px; }
+    @media(max-width: 600px) {
+      header { flex-direction: column; gap: 18px; }
+      nav a { margin: 0 8px; }
+      .section { padding: 40px 5%; }
     }
   </style>
 </head>
 
 <body>
-<header>
-  <div>
+  <header>
     <div class="logo">VELOR</div>
-    <div class="tagline">DETALLES QUE DISTINGUEN</div>
-  </div>
-  <button class="admin-link" onclick="openAdmin()">ADMINISTRADOR</button>
-</header>
+    <nav>
+      <a href="#inicio">INICIO</a>
+      <a href="#catalogo">CATÁLOGO</a>
+      <a href="#contacto">CONTACTO</a>
+    </nav>
+  </header>
 
-<section class="hero">
-  <small>COLECCIÓN VELOR</small>
-  <h1>Elegancia en cada detalle.</h1>
-  <p>PIEZAS QUE HABLAN POR TI</p>
-</section>
+  <section class="hero" id="inicio">
+    <div>
+      <h1>VELOR</h1>
+      <p>DETALLES QUE MARCAN TU ESTILO</p>
+    </div>
+  </section>
 
-<main>
-  <div class="section-heading">
-    <h2>Nuestra colección</h2>
-    <p>DESCUBRE TU PRÓXIMO DETALLE FAVORITO</p>
-  </div>
+  <section class="section" id="catalogo">
+    <h2>COLECCIÓN</h2>
+    <div id="products">
+      <p>Cargando colección...</p>
+    </div>
+    <p id="catalogMessage" class="message"></p>
+  </section>
 
-  <input class="search" id="search" placeholder="Buscar una manilla..." oninput="renderProducts()">
-  <div class="grid" id="catalog">
-    <div class="empty">Cargando colección...</div>
-  </div>
-</main>
+  <section class="section" id="contacto">
+    <h2>CONTACTO</h2>
+    <p style="text-align:center;color:#c6bfb2;font-family:Arial">
+      Para consultar o solicitar información sobre nuestros diseños:
+    </p>
+    <div style="text-align:center">
+      <button onclick="copyNumber()">COPIAR NÚMERO DE CONTACTO</button>
+      <p id="copyMessage" class="message"></p>
+    </div>
+  </section>
 
-<footer>
-  <strong>VELOR</strong>
-  <div>DETALLES QUE DISTINGUEN</div>
-  <p>Consulta nuestros productos y disponibilidad.</p>
-  <p>© 2026 VELOR. Todos los derechos reservados.</p>
-</footer>
+  <section class="section">
+    <h2>ADMINISTRACIÓN</h2>
+    <div class="admin">
+      <div id="loginArea">
+        <h3 style="color:#c6a76b;font-weight:normal">Acceso administrativo</h3>
 
-<div class="modal" id="adminModal">
-  <div class="modal-box">
-    <div id="loginArea">
-      <h2>Acceso privado</h2>
-      <p class="notice">Ingresa con tu cuenta de administrador.</p>
-      <div class="field">
-        <label>CORREO ELECTRÓNICO</label>
+        <label>Correo electrónico</label>
         <input id="email" type="email" autocomplete="username">
-      </div>
-      <div class="field">
-        <label>CONTRASEÑA</label>
+
+        <label>Contraseña</label>
         <input id="password" type="password" autocomplete="current-password">
+
+        <button onclick="login()">INICIAR SESIÓN</button>
+        <p id="loginMessage" class="message"></p>
       </div>
-      <button class="gold-button" onclick="login()">INGRESAR</button>
-      <button class="plain-button" onclick="closeAdmin()">CERRAR</button>
-    </div>
 
-    <div id="dashboard" class="hidden">
-      <h2>Panel de administración</h2>
-      <p class="notice">Administra los productos de tu catálogo.</p>
+      <div id="dashboard" class="hidden">
+        <h3 style="color:#c6a76b;font-weight:normal">Panel de administración</h3>
+        <button class="secondary" onclick="logout()">CERRAR SESIÓN</button>
 
-      <h3 id="formTitle">Agregar producto</h3>
-      <div class="field">
-        <label>NOMBRE</label>
+        <h3 style="color:#c6a76b;font-weight:normal">Agregar o editar producto</h3>
+
+        <input type="hidden" id="pId">
+
+        <label>Nombre del producto</label>
         <input id="pName" placeholder="Ej. Manilla dorada">
-      </div>
-      <div class="field">
-        <label>DESCRIPCIÓN</label>
-        <textarea id="pDescription" placeholder="Describe el producto..."></textarea>
-      </div>
-      <div class="field">
-        <label>PRECIO EN PESOS COLOMBIANOS</label>
+
+        <label>Descripción</label>
+        <textarea id="pDescription" placeholder="Describe tu producto"></textarea>
+
+        <label>Precio en pesos colombianos</label>
         <input id="pPrice" type="number" min="0" placeholder="15000">
-      </div>
-      <div class="field">
-        <label>UNIDADES DISPONIBLES</label>
-        <input id="pStock" type="number" min="0" placeholder="5">
-      </div>
-      <div class="field">
-        <label>URL DE LA IMAGEN (OPCIONAL)</label>
+
+        <label>Stock disponible</label>
+        <input id="pStock" type="number" min="0" placeholder="10">
+
+        <label>URL de la imagen (opcional)</label>
         <input id="pImage" type="url" placeholder="https://...">
-      </div>
-      <div class="field">
-        <label>SKU / CÓDIGO (OPCIONAL)</label>
+
+        <label>SKU (código opcional)</label>
         <input id="pSku" placeholder="VEL-001">
-      </div>
-      <div class="field">
-        <label>
-          <input id="pPublished" type="checkbox" checked style="width:auto">
-          Publicar en el catálogo
+
+        <label style="display:flex;align-items:center;gap:9px">
+          <input id="pPublished" type="checkbox" checked style="width:auto;margin:0">
+          Publicar producto en el catálogo
         </label>
+
+        <button onclick="saveProduct()">GUARDAR PRODUCTO</button>
+        <button class="secondary" onclick="clearForm()">LIMPIAR</button>
+
+        <p id="message" class="message"></p>
+
+        <h3 style="color:#c6a76b;font-weight:normal;margin-top:35px">
+          Productos registrados
+        </h3>
+        <div id="adminProducts">Cargando productos...</div>
       </div>
-
-      <button class="gold-button" onclick="saveProduct()">GUARDAR PRODUCTO</button>
-      <button class="plain-button" onclick="resetForm()">LIMPIAR</button>
-
-      <h3>Productos registrados</h3>
-      <div id="adminProducts">Cargando...</div>
-
-      <button class="plain-button" onclick="logout()">CERRAR SESIÓN</button>
-      <button class="plain-button" onclick="closeAdmin()">CERRAR PANEL</button>
     </div>
-    <p id="message" class="notice" role="status"></p>
-  </div>
-</div>
+  </section>
+
+  <footer>VELOR · ELEGANCIA EN CADA DETALLE</footer>
 
 <script>
-  // CONFIGURACIÓN DE SUPABASE
   const SUPABASE_URL = 'https://mrgkxqcfgifqzjsipadq.supabase.co';
   const SUPABASE_KEY = 'sb_publishable_nGu6ZfkqVGTU7UnNvMPApw_cZ1rywzN';
 
   const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-  let products = [];
-  let editingId = null;
-
   const $ = id => document.getElementById(id);
 
-  function safe(value) {
-    return String(value ?? '').replace(/[&<>"']/g, char => ({
-      '&': '&amp;', '<': '&lt;', '>': '&gt;',
-      '"': '&quot;', "'": '&#39;'
-    })[char]);
-  }
-
-  function money(value) {
-    return Number(value || 0).toLocaleString('es-CO', {
-      style: 'currency', currency: 'COP',
-      maximumFractionDigits: 0
-    });
-  }
-
-  function validImage(url) {
-    try {
-      const parsed = new URL(url);
-      return ['https:', 'http:'].includes(parsed.protocol) ? parsed.href : '';
-    } catch {
-      return '';
-    }
-  }
+  const money = value => new Intl.NumberFormat('es-CO', {
+    style: 'currency',
+    currency: 'COP',
+    maximumFractionDigits: 0
+  }).format(value || 0);
 
   async function loadProducts() {
     const { data, error } = await db
@@ -361,99 +315,85 @@
       .order('created_at', { ascending: false });
 
     if (error) {
-      $('catalog').innerHTML = '<p class="empty">No se pudo cargar el catálogo. Revisa la conexión y los permisos de lectura.</p>';
+      $('products').innerHTML = '<p>No se pudo cargar el catálogo.</p>';
+      $('catalogMessage').textContent = 'Error de Supabase: ' + error.message;
       console.error(error);
       return;
     }
 
-    products = data || [];
-    renderProducts();
-  }
-
-  function renderProducts() {
-    const term = $('search').value.toLowerCase().trim();
-    const filtered = products.filter(p =>
-      String(p.nombre || '').toLowerCase().includes(term) ||
-      String(p['descripción'] || '').toLowerCase().includes(term)
-    );
-
-    if (!filtered.length) {
-      $('catalog').innerHTML = '<p class="empty">Todavía no hay productos publicados.</p>';
+    if (!data || data.length === 0) {
+      $('products').innerHTML = '<p style="text-align:center;color:#aaa">Próximamente encontrarás nuestra colección.</p>';
       return;
     }
 
-    $('catalog').innerHTML = filtered.map(p => {
-      const image = validImage(p.image_url);
-      const imageHTML = image
-        ? `<img src="${safe(image)}" alt="${safe(p.nombre)}" loading="lazy">`
-        : `<div style="height:260px;display:grid;place-items:center;color:#987746;font-family:serif;font-size:28px">VELOR</div>`;
-
-      return `
-        <article class="product">
-          ${imageHTML}
-          <div class="product-info">
-            <h3>${safe(p.nombre)}</h3>
-            <div class="description">${safe(p['descripción'] || '')}</div>
-            <div class="price">${money(p.precio)}</div>
-            <div class="stock">${Number(p.stock || 0) > 0 ? 'DISPONIBLE' : 'AGOTADO'}</div>
-          </div>
-        </article>
-      `;
-    }).join('');
+    $('products').innerHTML = data.map(p => `
+      <article class="product">
+        ${p.image_url
+          ? `<img src="${escapeHTML(p.image_url)}" alt="${escapeHTML(p.nombre)}">`
+          : '<div style="height:230px;display:grid;place-items:center;color:#c6a76b">VELOR</div>'}
+        <h3>${escapeHTML(p.nombre)}</h3>
+        <p>${escapeHTML(p['descripción'] || '')}</p>
+        <div class="price">${money(p.precio)}</div>
+        <p class="stock">${Number(p.stock) > 0 ? 'Disponible' : 'Agotado'}</p>
+      </article>
+    `).join('');
   }
 
-  function openAdmin() {
-    $('adminModal').style.display = 'block';
-    $('message').textContent = '';
-    checkSession();
-  }
-
-  function closeAdmin() {
-    $('adminModal').style.display = 'none';
-  }
-
-  async function checkSession() {
-    const { data } = await db.auth.getSession();
-    if (data.session) {
-      await showDashboard(data.session.user);
-    } else {
-      $('loginArea').classList.remove('hidden');
-      $('dashboard').classList.add('hidden');
-    }
+  function escapeHTML(value) {
+    return String(value ?? '').replace(/[&<>"']/g, char => ({
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      '"': '&quot;',
+      "'": '&#39;'
+    })[char]);
   }
 
   async function login() {
-    $('message').textContent = 'Verificando acceso...';
+    $('loginMessage').textContent = 'Verificando acceso...';
 
-    const { data, error } = await db.auth.signInWithPassword({
+    const { error } = await db.auth.signInWithPassword({
       email: $('email').value.trim(),
       password: $('password').value
     });
 
     if (error) {
-      $('message').textContent = 'No se pudo ingresar. Revisa tu correo y contraseña.';
+      $('loginMessage').textContent = 'Error de inicio de sesión: ' + error.message;
       return;
     }
 
-    await showDashboard(data.user);
+    await checkAdmin();
   }
 
-  async function showDashboard(user) {
+  async function checkAdmin() {
+    const { data: sessionData } = await db.auth.getSession();
+    const user = sessionData.session?.user;
+
+    if (!user) {
+      $('loginArea').classList.remove('hidden');
+      $('dashboard').classList.add('hidden');
+      return;
+    }
+
     const { data: profile, error } = await db
       .from('profiles')
       .select('role')
       .eq('id', user.id)
-      .single();
+      .maybeSingle();
 
-    if (error || profile?.role !== 'admin') {
+    if (error) {
+      $('loginMessage').textContent = 'Error al verificar el perfil: ' + error.message;
+      return;
+    }
+
+    if (!profile || profile.role !== 'admin') {
+      $('loginMessage').textContent = 'Esta cuenta no tiene permisos de administrador.';
       await db.auth.signOut();
-      $('message').textContent = 'Esta cuenta no tiene permisos de administrador.';
       return;
     }
 
     $('loginArea').classList.add('hidden');
     $('dashboard').classList.remove('hidden');
-    $('message').textContent = 'Sesión de administrador iniciada.';
     await loadAdminProducts();
   }
 
@@ -461,129 +401,129 @@
     await db.auth.signOut();
     $('dashboard').classList.add('hidden');
     $('loginArea').classList.remove('hidden');
-    $('message').textContent = 'Sesión cerrada.';
-  }
-
-  function resetForm() {
-    editingId = null;
-    $('formTitle').textContent = 'Agregar producto';
-    $('pName').value = '';
-    $('pDescription').value = '';
-    $('pPrice').value = '';
-    $('pStock').value = '';
-    $('pImage').value = '';
-    $('pSku').value = '';
-    $('pPublished').checked = true;
+    $('password').value = '';
   }
 
   async function saveProduct() {
-    const nombre = $('pName').value.trim();
-    const descripcion = $('pDescription').value.trim();
-    const precio = Number($('pPrice').value);
+    const name = $('pName').value.trim();
+    const description = $('pDescription').value.trim();
+    const price = Number($('pPrice').value);
     const stock = Number($('pStock').value);
+    const image = $('pImage').value.trim();
 
-    if (!nombre || !Number.isFinite(precio) || precio < 0 ||
-        !Number.isInteger(stock) || stock < 0 ||
-        $('pPrice').value === '' || $('pStock').value === '') {
-      $('message').textContent = 'Completa el nombre, precio y stock con valores válidos.';
+    if (!name || !description || $('pPrice').value === '' || $('pStock').value === '') {
+      $('message').textContent = 'Completa el nombre, la descripción, el precio y el stock.';
       return;
     }
 
-    const image = $('pImage').value.trim();
-    if (image && !validImage(image)) {
-      $('message').textContent = 'La URL de la imagen debe comenzar con http:// o https://';
+    if (!Number.isFinite(price) || price < 0 || !Number.isInteger(stock) || stock < 0) {
+      $('message').textContent = 'Revisa que el precio y el stock sean números válidos.';
       return;
     }
 
     const payload = {
-      nombre,
-      'descripción': descripcion,
-      precio,
-      stock,
+      nombre: name,
+      'descripción': description,
+      precio: price,
+      stock: stock,
       image_url: image || null,
       sku: $('pSku').value.trim() || null,
       is_published: $('pPublished').checked
     };
 
-    $('message').textContent = 'Guardando...';
+    $('message').textContent = 'Guardando producto...';
 
+    const productId = $('pId').value;
     let result;
-    if (editingId) {
-      result = await db.from('productos').update(payload).eq('id', editingId);
+
+    if (productId) {
+      result = await db
+        .from('productos')
+        .update(payload)
+        .eq('id', productId);
     } else {
-      result = await db.from('productos').insert(payload);
+      result = await db
+        .from('productos')
+        .insert(payload);
     }
 
     if (result.error) {
       console.error(result.error);
-      $('message').textContent = 'No se pudo guardar. Revisa los nombres de las columnas y los permisos de Supabase.';
+      $('message').textContent = 'Error de Supabase: ' + result.error.message;
       return;
     }
 
-    $('message').textContent = 'Producto guardado correctamente.';
-    resetForm();
+    $('message').textContent = '¡Producto guardado correctamente!';
+    clearForm();
     await loadAdminProducts();
     await loadProducts();
   }
 
   async function loadAdminProducts() {
+    $('adminProducts').textContent = 'Cargando productos...';
+
     const { data, error } = await db
       .from('productos')
       .select('*')
       .order('created_at', { ascending: false });
 
     if (error) {
-      $('adminProducts').textContent = 'No se pudieron cargar los productos. Revisa los permisos.';
+      $('adminProducts').textContent = 'Error de Supabase: ' + error.message;
       console.error(error);
       return;
     }
 
-    if (!data.length) {
-      $('adminProducts').textContent = 'Todavía no has agregado productos.';
+    if (!data || data.length === 0) {
+      $('adminProducts').textContent = 'Todavía no hay productos registrados.';
       return;
     }
 
     $('adminProducts').innerHTML = data.map(p => `
       <div class="admin-product">
-        <div>
-          <strong>${safe(p.nombre)}</strong><br>
-          ${money(p.precio)} · Stock: ${Number(p.stock || 0)}
-          <br>${p.is_published ? 'Publicado' : 'Oculto'}
-        </div>
-        <div>
-          <button class="plain-button" onclick="editProduct('${safe(p.id)}')">EDITAR</button>
-          <button class="plain-button" onclick="deleteProduct('${safe(p.id)}')">ELIMINAR</button>
-        </div>
+        <strong style="color:#c6a76b">${escapeHTML(p.nombre)}</strong>
+        <p>${money(p.precio)} · Stock: ${p.stock}</p>
+        <p>${p.is_published ? 'Publicado' : 'No publicado'}</p>
+        <button onclick="editProduct('${escapeHTML(p.id)}')">EDITAR</button>
+        <button class="secondary" onclick="deleteProduct('${escapeHTML(p.id)}')">ELIMINAR</button>
       </div>
     `).join('');
-
-    window.adminProductData = data;
   }
 
-  function editProduct(id) {
-    const p = (window.adminProductData || []).find(item => String(item.id) === String(id));
-    if (!p) return;
+  async function editProduct(id) {
+    const { data, error } = await db
+      .from('productos')
+      .select('*')
+      .eq('id', id)
+      .single();
 
-    editingId = p.id;
-    $('formTitle').textContent = 'Editar producto';
-    $('pName').value = p.nombre || '';
-    $('pDescription').value = p['descripción'] || '';
-    $('pPrice').value = p.precio ?? '';
-    $('pStock').value = p.stock ?? '';
-    $('pImage').value = p.image_url || '';
-    $('pSku').value = p.sku || '';
-    $('pPublished').checked = Boolean(p.is_published);
-    $('message').textContent = 'Editando: ' + p.nombre;
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (error) {
+      $('message').textContent = 'Error de Supabase: ' + error.message;
+      return;
+    }
+
+    $('pId').value = data.id;
+    $('pName').value = data.nombre || '';
+    $('pDescription').value = data['descripción'] || '';
+    $('pPrice').value = data.precio ?? '';
+    $('pStock').value = data.stock ?? '';
+    $('pImage').value = data.image_url || '';
+    $('pSku').value = data.sku || '';
+    $('pPublished').checked = !!data.is_published;
+
+    $('message').textContent = 'Editando: ' + data.nombre;
+    $('pName').scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
 
   async function deleteProduct(id) {
     if (!confirm('¿Seguro que quieres eliminar este producto?')) return;
 
-    const { error } = await db.from('productos').delete().eq('id', id);
+    const { error } = await db
+      .from('productos')
+      .delete()
+      .eq('id', id);
 
     if (error) {
-      $('message').textContent = 'No se pudo eliminar. Revisa los permisos de Supabase.';
+      $('message').textContent = 'Error de Supabase: ' + error.message;
       console.error(error);
       return;
     }
@@ -593,7 +533,33 @@
     await loadProducts();
   }
 
+  function clearForm() {
+    $('pId').value = '';
+    $('pName').value = '';
+    $('pDescription').value = '';
+    $('pPrice').value = '';
+    $('pStock').value = '';
+    $('pImage').value = '';
+    $('pSku').value = '';
+    $('pPublished').checked = true;
+  }
+
+  async function copyNumber() {
+    try {
+      await navigator.clipboard.writeText('+57 302 349 5009');
+      $('copyMessage').textContent = 'Número copiado: +57 302 349 5009';
+    } catch (error) {
+      $('copyMessage').textContent = 'No se pudo copiar automáticamente. Número: +57 302 349 5009';
+    }
+  }
+
+  db.auth.onAuthStateChange(() => {
+    setTimeout(checkAdmin, 0);
+  });
+
   loadProducts();
+  checkAdmin();
 </script>
 </body>
 </html>
+
