@@ -1,682 +1,390 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>VELOR | Joyería y accesorios</title>
-<meta name="description" content="Descubre las manillas y accesorios VELOR. Elegancia en cada detalle.">
-
+<meta name="description" content="VELOR. Joyería y accesorios para destacar tu estilo.">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <style>
-:root {
-  --negro:#11100e;
-  --dorado:#c6a15b;
-  --crema:#f5f0e7;
-  --blanco:#fff;
-}
-* {box-sizing:border-box}
-body {
-  margin:0;
-  background:var(--crema);
-  color:var(--negro);
-  font-family:Arial,sans-serif;
-}
-header {
-  background:var(--negro);
-  color:white;
-  padding:22px 7%;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  flex-wrap:wrap;
-  gap:15px;
-}
-.logo {
-  font-family:Georgia,serif;
-  font-size:30px;
-  letter-spacing:7px;
-  color:var(--dorado);
-}
-nav a {
-  color:white;
-  text-decoration:none;
-  margin-left:20px;
-  font-size:14px;
-}
-.hero {
-  background:linear-gradient(120deg,#171512,#393024);
-  color:white;
-  text-align:center;
-  padding:100px 20px;
-}
-.hero h1 {
-  font:52px Georgia,serif;
-  color:var(--dorado);
-  letter-spacing:7px;
-  margin:0 0 18px;
-}
-.hero p {line-height:1.8;color:#eee}
-.boton {
-  border:0;
-  background:var(--dorado);
-  color:#17130d;
-  padding:13px 22px;
-  cursor:pointer;
-  font-weight:bold;
-  border-radius:3px;
-  margin:5px;
-}
-.boton:hover {opacity:.85}
-.boton:disabled {opacity:.5;cursor:not-allowed}
-section {padding:60px 7%}
-.titulo {text-align:center;margin-bottom:38px}
-.titulo h2 {font:34px Georgia,serif}
-.titulo p {color:#777}
-.catalogo {
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-  gap:25px;
-}
-.producto {
-  background:white;
-  border:1px solid #e7dfd2;
-  padding:14px;
-}
-.producto img {
-  width:100%;
-  height:240px;
-  object-fit:cover;
-  background:#eee;
-}
-.producto h3 {
-  font:23px Georgia,serif;
-  margin:16px 0 8px;
-}
-.producto p {
-  color:#666;
-  line-height:1.6;
-  font-size:14px;
-}
-.precio {
-  font-weight:bold;
-  color:#9b783c;
-  font-size:20px;
-}
-.disponibilidad {
-  color:#777;
-  font-size:13px;
-  margin-top:8px;
-}
-.contacto {
-  background:var(--negro);
-  color:white;
-  text-align:center;
-}
-.contacto h2 {
-  color:var(--dorado);
-  font:34px Georgia,serif;
-}
-.admin {
-  background:white;
-  border:1px solid #ddd;
-  padding:25px;
-  max-width:950px;
-  margin:25px auto;
-}
-.admin input:not([type="checkbox"]):not([type="file"]),
-.admin textarea {
-  display:block;
-  width:100%;
-  padding:12px;
-  margin:8px 0 17px;
-  border:1px solid #ccc;
-  border-radius:3px;
-  font:14px Arial;
-}
-.admin label {font-size:13px;font-weight:bold}
-.admin h3 {font-family:Georgia,serif}
-.oculto {display:none!important}
-.estado {
-  padding:12px;
-  background:#f4eee2;
-  margin:15px 0;
-  font-size:14px;
-  white-space:pre-wrap;
-  overflow-wrap:anywhere;
-}
-.fila-producto {
-  border-top:1px solid #ddd;
-  padding:15px 0;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:12px;
-  flex-wrap:wrap;
-}
-.secundario {background:#333;color:white}
-.eliminar {background:#a33;color:white}
-footer {
-  text-align:center;
-  padding:25px;
-  background:#090807;
-  color:#aaa;
-  font-size:12px;
-}
-@media(max-width:600px) {
-  header {justify-content:center}
-  nav a {margin:0 7px}
-  .hero h1 {font-size:38px}
-  section {padding:42px 5%}
-}
+:root{--black:#111;--gold:#c9a45c;--cream:#f7f4ed;--white:#fff;--muted:#777}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,Helvetica,sans-serif;background:var(--cream);color:var(--black)}
+header{height:76px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;background:#111;color:white;position:sticky;top:0;z-index:10}
+.logo{font-family:Georgia,serif;font-size:30px;letter-spacing:7px;color:var(--gold)}
+nav{display:flex;gap:25px;align-items:center}
+nav a{color:white;text-decoration:none;font-size:13px;letter-spacing:1px}
+button{cursor:pointer;border:0}
+.admin-btn{background:var(--gold);padding:11px 17px;color:#111;font-weight:bold}
+.hero{min-height:570px;background:linear-gradient(90deg,rgba(0,0,0,.82),rgba(0,0,0,.18)),url('https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=1800&q=85') center/cover;display:flex;align-items:center;padding:8%}
+.hero-content{max-width:550px;color:white}
+.eyebrow{color:var(--gold);letter-spacing:4px;font-size:12px;margin-bottom:20px}
+.hero h1{font-family:Georgia,serif;font-size:clamp(48px,8vw,85px);font-weight:normal;line-height:1.05;margin-bottom:22px}
+.hero p{line-height:1.8;color:#eee;margin-bottom:30px}
+.gold-btn{display:inline-block;background:var(--gold);color:#111;text-decoration:none;padding:15px 25px;font-size:12px;letter-spacing:2px;font-weight:bold}
+section{padding:75px 7%}
+.section-heading{text-align:center;margin-bottom:42px}
+.section-heading small{color:var(--gold);letter-spacing:3px}
+.section-heading h2{font-family:Georgia,serif;font-size:38px;font-weight:normal;margin-top:12px}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:25px}
+.product{background:white;padding-bottom:20px;transition:.3s}
+.product:hover{transform:translateY(-5px)}
+.product img{width:100%;height:260px;object-fit:cover;background:#eee}
+.product-info{padding:18px}
+.product-info h3{font-family:Georgia,serif;font-size:20px;margin-bottom:8px}
+.product-info p{color:var(--muted);font-size:13px;line-height:1.5}
+.price{display:block;margin-top:13px;color:#9a7535;font-weight:bold}
+.empty{text-align:center;color:var(--muted);padding:30px;grid-column:1/-1}
+.about{background:#171717;color:white;text-align:center}
+.about p{max-width:650px;margin:20px auto 0;color:#ccc;line-height:1.9}
+.contact{text-align:center}
+.contact p{color:var(--muted);margin:15px 0 25px}
+footer{background:#111;color:#aaa;text-align:center;padding:25px;font-size:12px;letter-spacing:1px}
+.modal{display:none;position:fixed;inset:0;background:#000b;z-index:30;align-items:center;justify-content:center;padding:15px}
+.modal.active{display:flex}
+.modal-box{background:white;width:100%;max-width:520px;padding:28px;max-height:90vh;overflow:auto}
+.modal-box h2{font-family:Georgia,serif;margin-bottom:20px}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:12px;margin-bottom:6px;color:#555}
+.field input,.field textarea{width:100%;padding:12px;border:1px solid #ddd;font:inherit}
+.field textarea{min-height:80px}
+.modal-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.dark-btn{background:#111;color:white;padding:12px 18px}
+.light-btn{background:#eee;padding:12px 18px}
+#adminPanel{display:none;background:#fff;padding:30px;margin:20px auto;max-width:1100px}
+.admin-item{padding:13px;border-bottom:1px solid #ddd;display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.admin-item button{padding:8px 11px;margin:2px}
+.status{font-size:13px;margin:12px 0;color:#9a7535}
+@media(max-width:650px){header{padding:0 4%;height:68px}.logo{font-size:23px;letter-spacing:4px}nav{gap:10px}nav a{font-size:11px}.hero{min-height:490px;padding:8% 6%}section{padding:55px 6%}.section-heading h2{font-size:31px}}
 </style>
 </head>
-
 <body>
 
 <header>
   <div class="logo">VELOR</div>
   <nav>
-    <a href="#inicio">Inicio</a>
-    <a href="#coleccion">Colección</a>
-    <a href="#contacto">Contacto</a>
+    <a href="#inicio">INICIO</a>
+    <a href="#coleccion">COLECCIÓN</a>
+    <a href="#contacto">CONTACTO</a>
+    <button class="admin-btn" onclick="openLogin()">ADMIN</button>
   </nav>
 </header>
 
-<div class="hero" id="inicio">
-  <h1>VELOR</h1>
-  <p>Elegancia en cada detalle.<br>
-  Manillas y accesorios para expresar tu estilo.</p>
-  <a href="#coleccion">
-    <button class="boton">DESCUBRIR COLECCIÓN</button>
-  </a>
-</div>
+<main>
+<section class="hero" id="inicio">
+  <div class="hero-content">
+    <div class="eyebrow">ELEGANCIA EN CADA DETALLE</div>
+    <h1>Tu estilo.<br>Tu esencia.</h1>
+    <p>Descubre accesorios diseñados para acompañarte y hacer que cada detalle cuente. VELOR, una forma de expresar quién eres.</p>
+    <a href="#coleccion" class="gold-btn">DESCUBRIR COLECCIÓN</a>
+  </div>
+</section>
 
 <section id="coleccion">
-  <div class="titulo">
+  <div class="section-heading">
+    <small>SELECCIÓN VELOR</small>
     <h2>Nuestra colección</h2>
-    <p>Descubre nuestros diseños y encuentra tu favorito.</p>
   </div>
-  <div id="catalogo" class="catalogo">
-    <p>Conectando con nuestra colección...</p>
+  <div class="products" id="products">
+    <div class="empty">Cargando colección...</div>
   </div>
 </section>
 
-<section class="contacto" id="contacto">
-  <h2>¿Te interesa algún diseño?</h2>
-  <p>Comunícate con nosotros para conocer más.</p>
-  <p><strong>WhatsApp: +57 302 349 5009</strong></p>
-  <button class="boton" onclick="copiarNumero()">COPIAR NÚMERO</button>
-  <p id="mensajeCopia"></p>
+<section class="about">
+  <div class="eyebrow">SOBRE NOSOTROS</div>
+  <div class="section-heading"><h2>Más que un accesorio</h2></div>
+  <p>En VELOR creemos que los pequeños detalles hacen la diferencia. Creamos un espacio para descubrir accesorios que reflejan personalidad, estilo y autenticidad.</p>
 </section>
 
-<section>
-  <div class="titulo">
-    <h2>Administración VELOR</h2>
-    <p>Panel privado para administrar tu colección.</p>
+<section class="contact" id="contacto">
+  <div class="section-heading">
+    <small>ESTAMOS PARA TI</small>
+    <h2>Hablemos</h2>
   </div>
+  <p>¿Te gustó algo de nuestra colección? Escríbenos y te ayudaremos.</p>
+  <a class="gold-btn" href="https://wa.me/573023495009" target="_blank" rel="noopener">CONTACTAR POR WHATSAPP</a>
+</section>
+</main>
 
-  <div class="admin">
+<section id="adminPanel">
+  <h2>Administrar productos</h2>
+  <p class="status" id="adminStatus"></p>
+  <button class="dark-btn" onclick="newProduct()">Agregar producto</button>
+  <button class="light-btn" onclick="logout()">Cerrar sesión</button>
+  <div id="adminProducts"></div>
+</section>
 
-    <div id="inicioSesion">
-      <h3>Iniciar sesión</h3>
-      <label>Correo electrónico</label>
-      <input id="correo" type="email" placeholder="Correo de administrador">
+<footer>© 2026 VELOR — JOYERÍA Y ACCESORIOS</footer>
 
-      <label>Contraseña</label>
-      <input id="contrasena" type="password" placeholder="Tu contraseña">
-
-      <button class="boton" onclick="iniciarSesion()">ENTRAR</button>
+<div class="modal" id="loginModal">
+  <div class="modal-box">
+    <h2>Acceso administrador</h2>
+    <div class="field"><label>Correo electrónico</label><input id="loginEmail" type="email" autocomplete="username"></div>
+    <div class="field"><label>Contraseña</label><input id="loginPassword" type="password" autocomplete="current-password"></div>
+    <p class="status" id="loginStatus"></p>
+    <div class="modal-actions">
+      <button class="dark-btn" onclick="login()">Iniciar sesión</button>
+      <button class="light-btn" onclick="closeLogin()">Cancelar</button>
     </div>
-
-    <div id="panelAdmin" class="oculto">
-      <h3>Panel de administración</h3>
-      <p id="usuarioAdmin"></p>
-
-      <button class="boton secundario" onclick="cerrarSesion()">CERRAR SESIÓN</button>
-      <hr>
-
-      <h3 id="tituloFormulario">Agregar producto</h3>
-      <input type="hidden" id="idProducto">
-
-      <label>Nombre del producto</label>
-      <input id="nombre" placeholder="Ej. Manilla dorada">
-
-      <label>Descripción</label>
-      <textarea id="descripcion" rows="3" placeholder="Describe tu producto"></textarea>
-
-      <label>Precio en pesos colombianos</label>
-      <input id="precio" type="number" min="0" placeholder="15000">
-
-      <label>Unidades disponibles</label>
-      <input id="stock" type="number" min="0" placeholder="10">
-
-      <label>Referencia del producto (opcional)</label>
-      <input id="sku" placeholder="VEL-001">
-
-      <label>Fotografía del producto</label>
-      <input id="imagen" type="file" accept="image/*">
-
-      <label>
-        <input id="publicado" type="checkbox" checked>
-        Mostrar producto en el catálogo
-      </label>
-
-      <br><br>
-      <button class="boton" id="botonGuardar" onclick="guardarProducto()">GUARDAR PRODUCTO</button>
-      <button class="boton secundario" onclick="limpiarFormulario()">LIMPIAR</button>
-
-      <div id="mensajeAdmin" class="estado oculto"></div>
-      <hr>
-
-      <h3>Mis productos</h3>
-      <div id="listaAdmin">Inicia sesión para consultar tus productos.</div>
-    </div>
-
   </div>
-</section>
+</div>
 
-<footer>© 2026 VELOR. Joyería y accesorios.</footer>
+<div class="modal" id="productModal">
+  <div class="modal-box">
+    <h2 id="productModalTitle">Nuevo producto</h2>
+    <input type="hidden" id="productId">
+    <div class="field"><label>Nombre</label><input id="pName"></div>
+    <div class="field"><label>Descripción</label><textarea id="pDescription"></textarea></div>
+    <div class="field"><label>Precio (COP)</label><input id="pPrice" type="number" min="0"></div>
+    <div class="field"><label>Existencias</label><input id="pStock" type="number" min="0" value="0"></div>
+    <div class="field"><label>Referencia / SKU</label><input id="pSku"></div>
+    <div class="field"><label>Imagen del producto</label><input id="pImage" type="file" accept="image/*"></div>
+    <div class="field"><label>O URL de imagen</label><input id="pImageUrl" type="url" placeholder="https://..."></div>
+    <div class="field"><label><input id="pPublished" type="checkbox" checked> Publicar en la tienda</label></div>
+    <p class="status" id="productStatus"></p>
+    <div class="modal-actions">
+      <button class="dark-btn" onclick="saveProduct()">Guardar producto</button>
+      <button class="light-btn" onclick="closeProduct()">Cancelar</button>
+    </div>
+  </div>
+</div>
 
 <script>
-/* CONEXIÓN CON SUPABASE */
-const URL_SUPABASE = "https://mrgkxqcfgifqzjsipadq.supabase.co";
-const CLAVE_PUBLICA = "sb_publishable_nGu6ZfkqVGTU7UnNvMPApw_cZ1rywzN";
+(function(){
+"use strict";
 
-const contenedorCatalogo = document.getElementById("catalogo");
-let supabase = null;
-let usuarioActual = null;
-let imagenActual = "";
+const SUPABASE_URL = "https://mrgkxqcfgifqzjsipadq.supabase.co";
+const SUPABASE_KEY = "sb_publishable_nGu6ZfkqVGTU7UnNvMPApw_cZ1rywzN";
 
-function mostrarErrorCatalogo(mensaje) {
-  contenedorCatalogo.textContent = mensaje;
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+let currentUser = null;
+let isAdmin = false;
+
+const $ = id => document.getElementById(id);
+
+function money(value){
+  return new Intl.NumberFormat("es-CO", {
+    style:"currency",currency:"COP",maximumFractionDigits:0
+  }).format(value || 0);
 }
 
-function protegerTexto(valor) {
-  return String(valor ?? "").replace(/[&<>"']/g, letra => ({
-    "&":"&amp;",
-    "<":"&lt;",
-    ">":"&gt;",
-    '"':"&quot;",
-    "'":"&#39;"
-  })[letra]);
+function safe(value){
+  return String(value ?? "").replace(/[&<>"']/g, c => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  })[c]);
 }
 
-function formatoPrecio(valor) {
-  return Number(valor || 0).toLocaleString("es-CO", {
-    style:"currency",
-    currency:"COP",
-    maximumFractionDigits:0
-  });
-}
+async function loadProducts(){
+  const container = $("products");
+  container.innerHTML = '<div class="empty">Cargando colección...</div>';
 
-function mostrarMensaje(texto) {
-  const elemento = document.getElementById("mensajeAdmin");
-  elemento.textContent = texto;
-  elemento.classList.remove("oculto");
-}
-
-/* CONSULTA PÚBLICA DEL CATÁLOGO */
-async function cargarCatalogo() {
-  contenedorCatalogo.textContent = "Conectando con Supabase...";
-
-  try {
-    const consulta = supabase
-      .from("productos")
-      .select("id,nombre,descripcion,precio,stock,image_url,is_published,created_at")
-      .eq("is_published", true)
-      .order("created_at", {ascending:false});
-
-    const resultado = await Promise.race([
-      consulta,
-      new Promise((_, rechazar) =>
-        setTimeout(() => rechazar(new Error(
-          "La conexión está tardando demasiado. Revisa tu conexión a internet e inténtalo nuevamente."
-        )), 15000)
-      )
-    ]);
-
-    if(resultado.error) {
-      throw resultado.error;
-    }
-
-    const productos = resultado.data;
-
-    if(!productos || productos.length === 0) {
-      contenedorCatalogo.innerHTML =
-        "<p>Próximamente encontrarás nuestra colección.</p>";
-      return;
-    }
-
-    contenedorCatalogo.innerHTML = productos.map(producto => `
-      <article class="producto">
-        ${
-          producto.image_url
-          ? `<img src="${protegerTexto(producto.image_url)}" alt="${protegerTexto(producto.nombre)}" loading="lazy">`
-          : `<div style="height:240px;background:#eee;display:grid;place-items:center;color:#999">VELOR</div>`
-        }
-        <h3>${protegerTexto(producto.nombre)}</h3>
-        <p>${protegerTexto(producto.descripcion)}</p>
-        <div class="precio">${formatoPrecio(producto.precio)}</div>
-        <div class="disponibilidad">
-          ${Number(producto.stock) > 0 ? "Disponible" : "Agotado"}
-        </div>
-      </article>
-    `).join("");
-
-  } catch(error) {
-    mostrarErrorCatalogo(
-      "No pudimos cargar los productos.\n\nDetalle: " +
-      (error.message || "Error desconocido") +
-      "\n\nPuedes actualizar la página para intentarlo nuevamente."
-    );
-  }
-}
-
-/* INICIO DE SESIÓN */
-async function iniciarSesion() {
-  const correo = document.getElementById("correo").value.trim();
-  const contrasena = document.getElementById("contrasena").value;
-
-  if(!correo || !contrasena) {
-    alert("Escribe tu correo y contraseña.");
-    return;
-  }
-
-  const {data,error} = await supabase.auth.signInWithPassword({
-    email:correo,
-    password:contrasena
-  });
-
-  if(error) {
-    alert("No se pudo iniciar sesión: " + error.message);
-    return;
-  }
-
-  await verificarAdministrador(data.user);
-}
-
-async function verificarAdministrador(usuario) {
-  const {data,error} = await supabase
-    .from("profiles")
-    .select("role")
-    .eq("id",usuario.id)
-    .maybeSingle();
-
-  if(error || !data || data.role !== "admin") {
-    await supabase.auth.signOut();
-    alert("Esta cuenta no tiene permisos de administrador.");
-    return;
-  }
-
-  usuarioActual = usuario;
-  document.getElementById("inicioSesion").classList.add("oculto");
-  document.getElementById("panelAdmin").classList.remove("oculto");
-  document.getElementById("usuarioAdmin").textContent =
-    "Sesión iniciada: " + usuario.email;
-
-  await cargarListaAdmin();
-}
-
-async function cerrarSesion() {
-  await supabase.auth.signOut();
-  usuarioActual = null;
-
-  document.getElementById("panelAdmin").classList.add("oculto");
-  document.getElementById("inicioSesion").classList.remove("oculto");
-}
-
-/* SUBIR FOTOGRAFÍAS */
-async function subirImagen() {
-  const archivo = document.getElementById("imagen").files[0];
-
-  if(!archivo) return imagenActual;
-
-  if(archivo.size > 5 * 1024 * 1024) {
-    throw new Error("La imagen no puede superar los 5 MB.");
-  }
-
-  if(!archivo.type.startsWith("image/")) {
-    throw new Error("Selecciona un archivo de imagen válido.");
-  }
-
-  const nombreSeguro = archivo.name.replace(/[^a-zA-Z0-9._-]/g,"_");
-  const ruta = `${usuarioActual.id}/${Date.now()}_${nombreSeguro}`;
-
-  const {error} = await supabase.storage
-    .from("productos")
-    .upload(ruta,archivo,{upsert:false});
-
-  if(error) throw error;
-
-  const {data} = supabase.storage
-    .from("productos")
-    .getPublicUrl(ruta);
-
-  return data.publicUrl;
-}
-
-/* GUARDAR Y EDITAR PRODUCTOS */
-async function guardarProducto() {
-  if(!usuarioActual) {
-    mostrarMensaje("Primero debes iniciar sesión.");
-    return;
-  }
-
-  const id = document.getElementById("idProducto").value;
-  const nombre = document.getElementById("nombre").value.trim();
-  const descripcion = document.getElementById("descripcion").value.trim();
-  const precioTexto = document.getElementById("precio").value;
-  const stockTexto = document.getElementById("stock").value;
-  const precio = Number(precioTexto);
-  const stock = Number(stockTexto);
-  const sku = document.getElementById("sku").value.trim() || null;
-  const is_published = document.getElementById("publicado").checked;
-
-  if(!nombre || precioTexto === "" || stockTexto === "" ||
-     !Number.isFinite(precio) || !Number.isFinite(stock) ||
-     precio < 0 || stock < 0) {
-    mostrarMensaje("Completa correctamente el nombre, el precio y las unidades disponibles.");
-    return;
-  }
-
-  const boton = document.getElementById("botonGuardar");
-  boton.disabled = true;
-  boton.textContent = "GUARDANDO...";
-
-  try {
-    const image_url = await subirImagen();
-
-    const producto = {
-      nombre,
-      descripcion,
-      precio,
-      stock,
-      sku,
-      is_published,
-      image_url
-    };
-
-    let resultado;
-
-    if(id) {
-      resultado = await supabase
-        .from("productos")
-        .update(producto)
-        .eq("id",id);
-    } else {
-      resultado = await supabase
-        .from("productos")
-        .insert(producto);
-    }
-
-    if(resultado.error) throw resultado.error;
-
-    mostrarMensaje(
-      id ? "Producto actualizado correctamente." :
-      "Producto agregado correctamente."
-    );
-
-    limpiarFormulario();
-    await cargarListaAdmin();
-    await cargarCatalogo();
-
-  } catch(error) {
-    mostrarMensaje("Error al guardar: " + error.message);
-  } finally {
-    boton.disabled = false;
-    boton.textContent = "GUARDAR PRODUCTO";
-  }
-}
-
-/* LISTA PRIVADA DE PRODUCTOS */
-async function cargarListaAdmin() {
-  const contenedor = document.getElementById("listaAdmin");
-
-  const {data,error} = await supabase
-    .from("productos")
-    .select("*")
+  const {data,error} = await db.from("productos")
+    .select("id,nombre,descripcion,precio,image_url,stock")
+    .eq("is_published",true)
     .order("created_at",{ascending:false});
 
-  if(error) {
-    contenedor.textContent = "Error al cargar productos: " + error.message;
+  if(error){
+    console.error(error);
+    container.innerHTML = '<div class="empty">No pudimos cargar los productos. Intenta nuevamente más tarde.</div>';
     return;
   }
 
-  if(!data || data.length === 0) {
-    contenedor.innerHTML = "<p>Aún no tienes productos registrados.</p>";
+  if(!data || data.length===0){
+    container.innerHTML = '<div class="empty">Pronto tendremos productos disponibles. ¡Vuelve a visitarnos!</div>';
     return;
   }
 
-  contenedor.innerHTML = data.map(producto => `
-    <div class="fila-producto">
-      <div>
-        <strong>${protegerTexto(producto.nombre)}</strong><br>
-        <small>
-          ${formatoPrecio(producto.precio)}
-          · Stock: ${Number(producto.stock)}
-          · ${producto.is_published ? "Publicado" : "Oculto"}
-        </small>
+  container.innerHTML = data.map(p => `
+    <article class="product">
+      <img src="${safe(p.image_url || 'https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=700&q=80')}" alt="${safe(p.nombre)}" loading="lazy">
+      <div class="product-info">
+        <h3>${safe(p.nombre)}</h3>
+        <p>${safe(p.descripcion || "")}</p>
+        <span class="price">${money(p.precio)}</span>
       </div>
-      <div>
-        <button class="boton secundario" onclick="editarProducto('${producto.id}')">EDITAR</button>
-        <button class="boton eliminar" onclick="eliminarProducto('${producto.id}')">ELIMINAR</button>
-      </div>
-    </div>
+    </article>
   `).join("");
 }
 
-/* EDITAR PRODUCTO */
-async function editarProducto(id) {
-  const {data,error} = await supabase
-    .from("productos")
-    .select("*")
-    .eq("id",id)
-    .single();
+window.openLogin = () => {
+  $("loginModal").classList.add("active");
+  $("loginStatus").textContent="";
+};
+window.closeLogin = () => $("loginModal").classList.remove("active");
+window.closeProduct = () => $("productModal").classList.remove("active");
 
-  if(error) {
-    mostrarMensaje("No se pudo abrir el producto: " + error.message);
+window.login = async function(){
+  const email=$("loginEmail").value.trim();
+  const password=$("loginPassword").value;
+  $("loginStatus").textContent="Verificando acceso...";
+
+  const {data,error}=await db.auth.signInWithPassword({email,password});
+  if(error){
+    $("loginStatus").textContent="No se pudo iniciar sesión: "+error.message;
     return;
   }
 
-  document.getElementById("idProducto").value = data.id;
-  document.getElementById("nombre").value = data.nombre || "";
-  document.getElementById("descripcion").value = data.descripcion || "";
-  document.getElementById("precio").value = data.precio;
-  document.getElementById("stock").value = data.stock;
-  document.getElementById("sku").value = data.sku || "";
-  document.getElementById("publicado").checked = data.is_published;
-  document.getElementById("imagen").value = "";
+  currentUser=data.user;
+  const {data:profile,error:profileError}=await db.from("profiles")
+    .select("role").eq("id",currentUser.id).maybeSingle();
 
-  imagenActual = data.image_url || "";
-  document.getElementById("tituloFormulario").textContent = "Editar producto";
-  document.getElementById("panelAdmin").scrollIntoView({behavior:"smooth"});
-}
-
-/* ELIMINAR PRODUCTO */
-async function eliminarProducto(id) {
-  if(!confirm("¿Seguro que deseas eliminar este producto?")) return;
-
-  const {error} = await supabase
-    .from("productos")
-    .delete()
-    .eq("id",id);
-
-  if(error) {
-    mostrarMensaje("No se pudo eliminar: " + error.message);
+  if(profileError || !profile || profile.role!=="admin"){
+    await db.auth.signOut();
+    currentUser=null;
+    $("loginStatus").textContent="Esta cuenta no tiene permisos de administrador.";
     return;
   }
 
-  mostrarMensaje("Producto eliminado correctamente.");
-  limpiarFormulario();
-  await cargarListaAdmin();
-  await cargarCatalogo();
-}
+  isAdmin=true;
+  closeLogin();
+  $("adminPanel").style.display="block";
+  $("adminStatus").textContent="Sesión iniciada correctamente.";
+  await loadAdminProducts();
+  $("adminPanel").scrollIntoView({behavior:"smooth"});
+};
 
-/* LIMPIAR FORMULARIO */
-function limpiarFormulario() {
-  document.getElementById("idProducto").value = "";
-  document.getElementById("nombre").value = "";
-  document.getElementById("descripcion").value = "";
-  document.getElementById("precio").value = "";
-  document.getElementById("stock").value = "";
-  document.getElementById("sku").value = "";
-  document.getElementById("publicado").checked = true;
-  document.getElementById("imagen").value = "";
+window.logout=async function(){
+  await db.auth.signOut();
+  currentUser=null;
+  isAdmin=false;
+  $("adminPanel").style.display="none";
+};
 
-  imagenActual = "";
-  document.getElementById("tituloFormulario").textContent = "Agregar producto";
-}
+async function loadAdminProducts(){
+  if(!isAdmin)return;
+  const {data,error}=await db.from("productos")
+    .select("*").order("created_at",{ascending:false});
 
-/* COPIAR NÚMERO DE CONTACTO */
-async function copiarNumero() {
-  try {
-    await navigator.clipboard.writeText("+57 302 349 5009");
-    document.getElementById("mensajeCopia").textContent =
-      "Número copiado correctamente.";
-  } catch(error) {
-    document.getElementById("mensajeCopia").textContent =
-      "No se pudo copiar automáticamente.";
-  }
-}
-
-/* INICIAR LA PÁGINA */
-async function iniciarPagina() {
-  if(!window.supabase || !window.supabase.createClient) {
-    mostrarErrorCatalogo(
-      "No se pudo cargar la conexión de Supabase. Actualiza la página e inténtalo nuevamente."
-    );
+  if(error){
+    $("adminProducts").textContent="Error al cargar productos: "+error.message;
     return;
   }
 
-  try {
-    supabase = window.supabase.createClient(
-      URL_SUPABASE,
-      CLAVE_PUBLICA
-    );
+  $("adminProducts").innerHTML=(data||[]).map(p=>`
+    <div class="admin-item">
+      <div><strong>${safe(p.nombre)}</strong><br>
+      ${money(p.precio)} · ${p.is_published?"Publicado":"Oculto"}</div>
+      <div>
+        <button class="light-btn" onclick="editProduct('${p.id}')">Editar</button>
+        <button class="light-btn" onclick="togglePublish('${p.id}',${!p.is_published})">${p.is_published?"Ocultar":"Publicar"}</button>
+        <button class="light-btn" onclick="deleteProduct('${p.id}')">Eliminar</button>
+      </div>
+    </div>
+  `).join("") || "<p>No hay productos todavía.</p>";
+}
 
-    await cargarCatalogo();
+window.newProduct=function(){
+  $("productModalTitle").textContent="Nuevo producto";
+  $("productId").value="";
+  $("pName").value="";
+  $("pDescription").value="";
+  $("pPrice").value="";
+  $("pStock").value="0";
+  $("pSku").value="";
+  $("pImage").value="";
+  $("pImageUrl").value="";
+  $("pPublished").checked=true;
+  $("productStatus").textContent="";
+  $("productModal").classList.add("active");
+};
 
-    const {data,error} = await supabase.auth.getSession();
+window.editProduct=async function(id){
+  const {data,error}=await db.from("productos").select("*").eq("id",id).single();
+  if(error){alert(error.message);return;}
+  $("productModalTitle").textContent="Editar producto";
+  $("productId").value=data.id;
+  $("pName").value=data.nombre||"";
+  $("pDescription").value=data.descripcion||"";
+  $("pPrice").value=data.precio||0;
+  $("pStock").value=data.stock||0;
+  $("pSku").value=data.sku||"";
+  $("pImage").value="";
+  $("pImageUrl").value=data.image_url||"";
+  $("pPublished").checked=!!data.is_published;
+  $("productStatus").textContent="";
+  $("productModal").classList.add("active");
+};
 
-    if(error) {
-      console.error("Error al consultar la sesión:",error.message);
+window.saveProduct=async function(){
+  if(!isAdmin)return;
+  $("productStatus").textContent="Guardando...";
+  const id=$("productId").value;
+  let imageUrl=$("pImageUrl").value.trim();
+  const file=$("pImage").files[0];
+
+  if(file){
+    const ext=(file.name.split(".").pop()||"jpg").toLowerCase();
+    const path=`${currentUser.id}/${Date.now()}.${ext}`;
+    const {error:uploadError}=await db.storage.from("productos").upload(path,file,{upsert:true});
+    if(uploadError){
+      $("productStatus").textContent="Error al subir imagen: "+uploadError.message;
       return;
     }
-
-    if(data.session) {
-      await verificarAdministrador(data.session.user);
-    }
-
-  } catch(error) {
-    mostrarErrorCatalogo("Error al iniciar la página: " + error.message);
+    const {data:urlData}=db.storage.from("productos").getPublicUrl(path);
+    imageUrl=urlData.publicUrl;
   }
-}
 
-iniciarPagina();
+  const product={
+    nombre:$("pName").value.trim(),
+    descripcion:$("pDescription").value.trim(),
+    precio:Number($("pPrice").value),
+    stock:Number($("pStock").value),
+    sku:$("pSku").value.trim()||null,
+    image_url:imageUrl||null,
+    is_published:$("pPublished").checked
+  };
+
+  if(!product.nombre || !Number.isFinite(product.precio) || product.precio<0){
+    $("productStatus").textContent="Escribe un nombre y un precio válido.";
+    return;
+  }
+
+  const result=id
+    ? await db.from("productos").update(product).eq("id",id)
+    : await db.from("productos").insert(product);
+
+  if(result.error){
+    $("productStatus").textContent="No se pudo guardar: "+result.error.message;
+    return;
+  }
+
+  closeProduct();
+  await loadAdminProducts();
+  await loadProducts();
+};
+
+window.togglePublish=async function(id,value){
+  if(!isAdmin)return;
+  const {error}=await db.from("productos").update({is_published:value}).eq("id",id);
+  if(error){alert(error.message);return;}
+  await loadAdminProducts();
+  await loadProducts();
+};
+
+window.deleteProduct=async function(id){
+  if(!isAdmin || !confirm("¿Seguro que quieres eliminar este producto?"))return;
+  const {error}=await db.from("productos").delete().eq("id",id);
+  if(error){alert(error.message);return;}
+  await loadAdminProducts();
+  await loadProducts();
+};
+
+db.auth.getSession().then(async ({data})=>{
+  if(data.session){
+    currentUser=data.session.user;
+    const {data:profile}=await db.from("profiles")
+      .select("role").eq("id",currentUser.id).maybeSingle();
+    if(profile?.role==="admin"){
+      isAdmin=true;
+      $("adminPanel").style.display="block";
+      await loadAdminProducts();
+    }
+  }
+});
+
+loadProducts();
+
+})();
 </script>
-
 </body>
 </html>
-
