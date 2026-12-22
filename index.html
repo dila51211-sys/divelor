@@ -1,5 +1,4 @@
 
-```html
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -39,53 +38,168 @@ label{font-size:13px;font-weight:bold}
 .notice{text-align:center;color:#967638;font-size:13px}
 </style>
 </head>
-
 <body>
 <header>
 <h1 class="logo">VELOR</h1>
 <p class="sub">ELEGANCIA EN CADA DETALLE</p>
 </header>
-
 <nav>
 <a href="#catalogo">Colección</a>
 <a href="#nosotros">Nosotros</a>
 <a href="#contacto">Contacto</a>
 </nav>
-
 <section class="hero">
 <h2>Detalles que marcan la diferencia</h2>
 <p>Descubre nuestra colección de manillas y accesorios.</p>
-<button onclick="document.getElementById('catalogo').scrollIntoView({behavior:'smooth'})">
-VER COLECCIÓN
-</button>
+<button onclick="document.getElementById('catalogo').scrollIntoView({behavior:'smooth'})">VER COLECCIÓN</button>
 </section>
-
 <main class="container" id="catalogo">
 <h2>Nuestra colección</h2>
 <p class="notice">Conoce nuestros productos, precios y acabados.</p>
-<div class="products" id="products">
-<p>Cargando colección...</p>
-</div>
+<div class="products" id="products"><p>Cargando colección...</p></div>
 </main>
-
 <section class="container" id="nosotros">
 <h2>Sobre VELOR</h2>
-<p style="text-align:center;line-height:1.8">
-En VELOR creemos que los pequeños detalles hacen la diferencia.
-Descubre nuestros diseños, materiales y acabados.
-</p>
+<p style="text-align:center;line-height:1.8">En VELOR creemos que los pequeños detalles hacen la diferencia. Descubre nuestros diseños, materiales y acabados.</p>
 </section>
-
 <section class="copy" id="contacto">
 <h2>¿Te gustó algún diseño?</h2>
 <p>Copia nuestro número y contáctanos por WhatsApp.</p>
 <button onclick="copiarWhatsApp()">COPIAR WHATSAPP</button>
 <p id="mensajeCopiado"></p>
 </section>
-
 <section class="admin">
 <h2>Administración VELOR</h2>
-
 <div id="login">
 <p>Acceso exclusivo para el administrador.</p>
-<label
+<label>Correo electrónico</label>
+<input id="email" type="email" placeholder="Tu correo">
+<label>Contraseña</label>
+<input id="password" type="password" placeholder="Tu contraseña">
+<button onclick="iniciarSesion()">INGRESAR</button>
+<p id="loginMensaje"></p>
+</div>
+<div id="panel" class="hidden">
+<h3>Administrar productos</h3>
+<input type="hidden" id="productId">
+<label>Nombre de la manilla</label>
+<input id="nombre" placeholder="Ej. Manilla dorada">
+<label>Descripción y calidad</label>
+<textarea id="descripcion" placeholder="Materiales, acabados y detalles"></textarea>
+<label>Precio en pesos colombianos</label>
+<input id="precio" type="number" min="0" placeholder="15000">
+<label>Unidades disponibles</label>
+<input id="stock" type="number" min="0" placeholder="10">
+<label>Enlace de la fotografía</label>
+<input id="imagen" type="url" placeholder="https://...">
+<label><input id="publicado" type="checkbox" checked style="width:auto"> Mostrar en el catálogo público</label>
+<br><br>
+<button onclick="guardarProducto()">GUARDAR PRODUCTO</button>
+<button onclick="limpiarFormulario()">LIMPIAR</button>
+<button onclick="cerrarSesion()">CERRAR SESIÓN</button>
+<p id="adminMensaje"></p>
+<div id="adminProducts"></div>
+</div>
+</section>
+<footer>VELOR © 2026 | Todos los derechos reservados</footer>
+<script>
+const SUPABASE_URL="https://mrgkxqcfgifqzjsipadq.supabase.co";
+const SUPABASE_KEY="sb_publishable_nGu6ZfkqVGTU7UnNvMPApw_cZ1rywzN";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const WHATSAPP="+57 302 349 5009";
+
+function copiarWhatsApp(){
+ navigator.clipboard.writeText(WHATSAPP)
+ .then(()=>document.getElementById("mensajeCopiado").textContent="¡Número copiado! Ya puedes pegarlo en WhatsApp.")
+ .catch(()=>document.getElementById("mensajeCopiado").textContent="Número: "+WHATSAPP);
+}
+function pesos(valor){
+ return new Intl.NumberFormat("es-CO",{style:"currency",currency:"COP",maximumFractionDigits:0}).format(valor||0);
+}
+function escapar(valor){
+ return String(valor??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+async function cargarProductos(){
+ const zona=document.getElementById("products");
+ const {data,error}=await db.from("products").select("*").eq("is_published",true).order("created_at",{ascending:false});
+ if(error){zona.innerHTML="<p>No se pudo cargar el catálogo. Revisa la conexión y los permisos de Supabase.</p>";return;}
+ if(!data.length){zona.innerHTML="<p>Pronto tendremos nuevos diseños.</p>";return;}
+ zona.innerHTML=data.map(p=>`
+ <article class="card">
+ ${p.image_url?`<img src="${escapar(p.image_url)}" alt="${escapar(p.name)}">`:""}
+ <h3>${escapar(p.name)}</h3><p>${escapar(p.description||"")}</p>
+ <p class="price">${pesos(p.price)}</p>
+ <p class="quality">${Number(p.stock)>0?"Disponible":"Agotado"}</p>
+ </article>`).join("");
+}
+async function iniciarSesion(){
+ const email=document.getElementById("email").value;
+ const password=document.getElementById("password").value;
+ const mensaje=document.getElementById("loginMensaje");
+ const {data,error}=await db.auth.signInWithPassword({email,password});
+ if(error){mensaje.textContent="No se pudo ingresar. Revisa tus datos.";return;}
+ const {data:perfil,error:perfilError}=await db.from("profiles").select("role").eq("id",data.user.id).single();
+ if(perfilError||perfil.role!=="admin"){
+  await db.auth.signOut();mensaje.textContent="Esta cuenta no tiene permisos de administrador.";return;
+ }
+ document.getElementById("login").classList.add("hidden");
+ document.getElementById("panel").classList.remove("hidden");
+ cargarAdmin();
+}
+async function cerrarSesion(){await db.auth.signOut();location.reload();}
+async function guardarProducto(){
+ const id=document.getElementById("productId").value;
+ const producto={
+ name:document.getElementById("nombre").value.trim(),
+ description:document.getElementById("descripcion").value.trim(),
+ price:Number(document.getElementById("precio").value),
+ stock:Number(document.getElementById("stock").value),
+ image_url:document.getElementById("imagen").value.trim()||null,
+ is_published:document.getElementById("publicado").checked
+ };
+ if(!producto.name||!Number.isFinite(producto.price)||!Number.isFinite(producto.stock)||producto.price<0||producto.stock<0){
+  document.getElementById("adminMensaje").textContent="Completa los datos correctamente.";return;
+ }
+ const resultado=id?await db.from("products").update(producto).eq("id",id):await db.from("products").insert(producto);
+ document.getElementById("adminMensaje").textContent=resultado.error?"No se pudo guardar. Revisa las columnas y permisos de la tabla.":"¡Producto guardado!";
+ if(!resultado.error){limpiarFormulario();cargarAdmin();cargarProductos();}
+}
+async function cargarAdmin(){
+ const {data,error}=await db.from("products").select("*").order("created_at",{ascending:false});
+ const zona=document.getElementById("adminProducts");
+ if(error){zona.textContent="No se pudieron cargar los productos.";return;}
+ zona.innerHTML="<h3>Productos registrados</h3>"+data.map(p=>`
+ <div style="border-top:1px solid #ddd;padding:12px 0">
+ <b>${escapar(p.name)}</b> — ${pesos(p.price)} — Stock: ${p.stock}
+ <div class="actions">
+ <button onclick="editarProducto('${p.id}')">EDITAR</button>
+ <button onclick="eliminarProducto('${p.id}')">ELIMINAR</button>
+ </div></div>`).join("");
+}
+async function editarProducto(id){
+ const {data,error}=await db.from("products").select("*").eq("id",id).single();
+ if(error)return alert("No se pudo abrir el producto.");
+ document.getElementById("productId").value=data.id;
+ document.getElementById("nombre").value=data.name||"";
+ document.getElementById("descripcion").value=data.description||"";
+ document.getElementById("precio").value=data.price||0;
+ document.getElementById("stock").value=data.stock||0;
+ document.getElementById("imagen").value=data.image_url||"";
+ document.getElementById("publicado").checked=!!data.is_published;
+ document.getElementById("nombre").scrollIntoView({behavior:"smooth"});
+}
+async function eliminarProducto(id){
+ if(!confirm("¿Seguro que quieres eliminar este producto?"))return;
+ const {error}=await db.from("products").delete().eq("id",id);
+ if(error){alert("No se pudo eliminar.");return;}
+ cargarAdmin();cargarProductos();
+}
+function limpiarFormulario(){
+ document.getElementById("productId").value="";
+ ["nombre","descripcion","precio","stock","imagen"].forEach(id=>document.getElementById(id).value="");
+ document.getElementById("publicado").checked=true;
+}
+cargarProductos();
+</script>
+</body>
+</html>
