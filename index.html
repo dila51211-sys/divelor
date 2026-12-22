@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>VELOR | Joyería y accesorios</title>
-<meta name="description" content="Manillas y accesorios VELOR. Elegancia en cada detalle.">
+<meta name="description" content="Descubre las manillas y accesorios VELOR. Elegancia en cada detalle.">
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
@@ -57,10 +57,7 @@ nav a {
   letter-spacing:7px;
   margin:0 0 18px;
 }
-.hero p {
-  line-height:1.8;
-  color:#eee;
-}
+.hero p {line-height:1.8;color:#eee}
 .boton {
   border:0;
   background:var(--dorado);
@@ -74,13 +71,8 @@ nav a {
 .boton:hover {opacity:.85}
 .boton:disabled {opacity:.5;cursor:not-allowed}
 section {padding:60px 7%}
-.titulo {
-  text-align:center;
-  margin-bottom:38px;
-}
-.titulo h2 {
-  font:34px Georgia,serif;
-}
+.titulo {text-align:center;margin-bottom:38px}
+.titulo h2 {font:34px Georgia,serif}
 .titulo p {color:#777}
 .catalogo {
   display:grid;
@@ -143,10 +135,7 @@ section {padding:60px 7%}
   border-radius:3px;
   font:14px Arial;
 }
-.admin label {
-  font-size:13px;
-  font-weight:bold;
-}
+.admin label {font-size:13px;font-weight:bold}
 .admin h3 {font-family:Georgia,serif}
 .oculto {display:none!important}
 .estado {
@@ -197,7 +186,8 @@ footer {
 
 <div class="hero" id="inicio">
   <h1>VELOR</h1>
-  <p>Elegancia en cada detalle.<br>Manillas y accesorios para expresar tu estilo.</p>
+  <p>Elegancia en cada detalle.<br>
+  Manillas y accesorios para expresar tu estilo.</p>
   <a href="#coleccion">
     <button class="boton">DESCUBRIR COLECCIÓN</button>
   </a>
@@ -209,7 +199,7 @@ footer {
     <p>Descubre nuestros diseños y encuentra tu favorito.</p>
   </div>
   <div id="catalogo" class="catalogo">
-    <p>Cargando productos...</p>
+    <p>Conectando con nuestra colección...</p>
   </div>
 </section>
 
@@ -231,7 +221,6 @@ footer {
 
     <div id="inicioSesion">
       <h3>Iniciar sesión</h3>
-
       <label>Correo electrónico</label>
       <input id="correo" type="email" placeholder="Correo de administrador">
 
@@ -242,16 +231,13 @@ footer {
     </div>
 
     <div id="panelAdmin" class="oculto">
-
       <h3>Panel de administración</h3>
       <p id="usuarioAdmin"></p>
 
       <button class="boton secundario" onclick="cerrarSesion()">CERRAR SESIÓN</button>
-
       <hr>
 
       <h3 id="tituloFormulario">Agregar producto</h3>
-
       <input type="hidden" id="idProducto">
 
       <label>Nombre del producto</label>
@@ -278,39 +264,35 @@ footer {
       </label>
 
       <br><br>
-
       <button class="boton" id="botonGuardar" onclick="guardarProducto()">GUARDAR PRODUCTO</button>
       <button class="boton secundario" onclick="limpiarFormulario()">LIMPIAR</button>
 
       <div id="mensajeAdmin" class="estado oculto"></div>
-
       <hr>
 
       <h3>Mis productos</h3>
-      <div id="listaAdmin">Cargando productos...</div>
-
+      <div id="listaAdmin">Inicia sesión para consultar tus productos.</div>
     </div>
+
   </div>
 </section>
 
-<footer>
-  © 2026 VELOR. Joyería y accesorios.
-</footer>
+<footer>© 2026 VELOR. Joyería y accesorios.</footer>
 
 <script>
 /* CONEXIÓN CON SUPABASE */
 const URL_SUPABASE = "https://mrgkxqcfgifqzjsipadq.supabase.co";
 const CLAVE_PUBLICA = "sb_publishable_nGu6ZfkqVGTU7UnNvMPApw_cZ1rywzN";
 
-const supabase = window.supabase.createClient(
-  URL_SUPABASE,
-  CLAVE_PUBLICA
-);
-
+const contenedorCatalogo = document.getElementById("catalogo");
+let supabase = null;
 let usuarioActual = null;
 let imagenActual = "";
 
-/* FUNCIONES GENERALES */
+function mostrarErrorCatalogo(mensaje) {
+  contenedorCatalogo.textContent = mensaje;
+}
+
 function protegerTexto(valor) {
   return String(valor ?? "").replace(/[&<>"']/g, letra => ({
     "&":"&amp;",
@@ -335,47 +317,72 @@ function mostrarMensaje(texto) {
   elemento.classList.remove("oculto");
 }
 
-/* CATÁLOGO PÚBLICO */
+/* CONSULTA PÚBLICA DEL CATÁLOGO */
 async function cargarCatalogo() {
-  const contenedor = document.getElementById("catalogo");
+  contenedorCatalogo.textContent = "Conectando con Supabase...";
 
-  const {data,error} = await supabase
-    .from("productos")
-    .select("*")
-    .eq("is_published",true)
-    .order("created_at",{ascending:false});
+  try {
+    const consulta = supabase
+      .from("productos")
+      .select("id,nombre,descripcion,precio,stock,image_url,is_published,created_at")
+      .eq("is_published", true)
+      .order("created_at", {ascending:false});
 
-  if(error) {
-    contenedor.textContent = "No se pudo cargar el catálogo: " + error.message;
-    return;
+    const resultado = await Promise.race([
+      consulta,
+      new Promise((_, rechazar) =>
+        setTimeout(() => rechazar(new Error(
+          "La conexión está tardando demasiado. Revisa tu conexión a internet e inténtalo nuevamente."
+        )), 15000)
+      )
+    ]);
+
+    if(resultado.error) {
+      throw resultado.error;
+    }
+
+    const productos = resultado.data;
+
+    if(!productos || productos.length === 0) {
+      contenedorCatalogo.innerHTML =
+        "<p>Próximamente encontrarás nuestra colección.</p>";
+      return;
+    }
+
+    contenedorCatalogo.innerHTML = productos.map(producto => `
+      <article class="producto">
+        ${
+          producto.image_url
+          ? `<img src="${protegerTexto(producto.image_url)}" alt="${protegerTexto(producto.nombre)}" loading="lazy">`
+          : `<div style="height:240px;background:#eee;display:grid;place-items:center;color:#999">VELOR</div>`
+        }
+        <h3>${protegerTexto(producto.nombre)}</h3>
+        <p>${protegerTexto(producto.descripcion)}</p>
+        <div class="precio">${formatoPrecio(producto.precio)}</div>
+        <div class="disponibilidad">
+          ${Number(producto.stock) > 0 ? "Disponible" : "Agotado"}
+        </div>
+      </article>
+    `).join("");
+
+  } catch(error) {
+    mostrarErrorCatalogo(
+      "No pudimos cargar los productos.\n\nDetalle: " +
+      (error.message || "Error desconocido") +
+      "\n\nPuedes actualizar la página para intentarlo nuevamente."
+    );
   }
-
-  if(!data || data.length === 0) {
-    contenedor.innerHTML = "<p>Próximamente encontrarás nuestra colección.</p>";
-    return;
-  }
-
-  contenedor.innerHTML = data.map(producto => `
-    <article class="producto">
-      ${
-        producto.image_url
-        ? `<img src="${protegerTexto(producto.image_url)}" alt="${protegerTexto(producto.nombre)}">`
-        : `<div style="height:240px;background:#eee;display:grid;place-items:center;color:#999">VELOR</div>`
-      }
-      <h3>${protegerTexto(producto.nombre)}</h3>
-      <p>${protegerTexto(producto.descripcion)}</p>
-      <div class="precio">${formatoPrecio(producto.precio)}</div>
-      <div class="disponibilidad">
-        ${Number(producto.stock) > 0 ? "Disponible" : "Agotado"}
-      </div>
-    </article>
-  `).join("");
 }
 
 /* INICIO DE SESIÓN */
 async function iniciarSesion() {
   const correo = document.getElementById("correo").value.trim();
   const contrasena = document.getElementById("contrasena").value;
+
+  if(!correo || !contrasena) {
+    alert("Escribe tu correo y contraseña.");
+    return;
+  }
 
   const {data,error} = await supabase.auth.signInWithPassword({
     email:correo,
@@ -404,7 +411,6 @@ async function verificarAdministrador(usuario) {
   }
 
   usuarioActual = usuario;
-
   document.getElementById("inicioSesion").classList.add("oculto");
   document.getElementById("panelAdmin").classList.remove("oculto");
   document.getElementById("usuarioAdmin").textContent =
@@ -421,7 +427,7 @@ async function cerrarSesion() {
   document.getElementById("inicioSesion").classList.remove("oculto");
 }
 
-/* SUBIR IMÁGENES */
+/* SUBIR FOTOGRAFÍAS */
 async function subirImagen() {
   const archivo = document.getElementById("imagen").files[0];
 
@@ -432,7 +438,7 @@ async function subirImagen() {
   }
 
   if(!archivo.type.startsWith("image/")) {
-    throw new Error("El archivo seleccionado no es una imagen.");
+    throw new Error("Selecciona un archivo de imagen válido.");
   }
 
   const nombreSeguro = archivo.name.replace(/[^a-zA-Z0-9._-]/g,"_");
@@ -451,7 +457,7 @@ async function subirImagen() {
   return data.publicUrl;
 }
 
-/* AGREGAR Y EDITAR PRODUCTOS */
+/* GUARDAR Y EDITAR PRODUCTOS */
 async function guardarProducto() {
   if(!usuarioActual) {
     mostrarMensaje("Primero debes iniciar sesión.");
@@ -508,9 +514,8 @@ async function guardarProducto() {
     if(resultado.error) throw resultado.error;
 
     mostrarMensaje(
-      id
-      ? "Producto actualizado correctamente."
-      : "Producto agregado correctamente."
+      id ? "Producto actualizado correctamente." :
+      "Producto agregado correctamente."
     );
 
     limpiarFormulario();
@@ -518,14 +523,14 @@ async function guardarProducto() {
     await cargarCatalogo();
 
   } catch(error) {
-    mostrarMensaje("Error de Supabase al guardar: " + error.message);
+    mostrarMensaje("Error al guardar: " + error.message);
   } finally {
     boton.disabled = false;
     boton.textContent = "GUARDAR PRODUCTO";
   }
 }
 
-/* LISTA DE ADMINISTRACIÓN */
+/* LISTA PRIVADA DE PRODUCTOS */
 async function cargarListaAdmin() {
   const contenedor = document.getElementById("listaAdmin");
 
@@ -555,12 +560,8 @@ async function cargarListaAdmin() {
         </small>
       </div>
       <div>
-        <button class="boton secundario" onclick="editarProducto('${producto.id}')">
-          EDITAR
-        </button>
-        <button class="boton eliminar" onclick="eliminarProducto('${producto.id}')">
-          ELIMINAR
-        </button>
+        <button class="boton secundario" onclick="editarProducto('${producto.id}')">EDITAR</button>
+        <button class="boton eliminar" onclick="eliminarProducto('${producto.id}')">ELIMINAR</button>
       </div>
     </div>
   `).join("");
@@ -589,16 +590,13 @@ async function editarProducto(id) {
   document.getElementById("imagen").value = "";
 
   imagenActual = data.image_url || "";
-
   document.getElementById("tituloFormulario").textContent = "Editar producto";
   document.getElementById("panelAdmin").scrollIntoView({behavior:"smooth"});
 }
 
 /* ELIMINAR PRODUCTO */
 async function eliminarProducto(id) {
-  const confirmar = confirm("¿Seguro que deseas eliminar este producto?");
-
-  if(!confirmar) return;
+  if(!confirm("¿Seguro que deseas eliminar este producto?")) return;
 
   const {error} = await supabase
     .from("productos")
@@ -611,7 +609,6 @@ async function eliminarProducto(id) {
   }
 
   mostrarMensaje("Producto eliminado correctamente.");
-
   limpiarFormulario();
   await cargarListaAdmin();
   await cargarCatalogo();
@@ -629,28 +626,51 @@ function limpiarFormulario() {
   document.getElementById("imagen").value = "";
 
   imagenActual = "";
-
   document.getElementById("tituloFormulario").textContent = "Agregar producto";
 }
 
-/* COPIAR CONTACTO */
+/* COPIAR NÚMERO DE CONTACTO */
 async function copiarNumero() {
   try {
     await navigator.clipboard.writeText("+57 302 349 5009");
-    document.getElementById("mensajeCopia").textContent = "Número copiado correctamente.";
+    document.getElementById("mensajeCopia").textContent =
+      "Número copiado correctamente.";
   } catch(error) {
-    document.getElementById("mensajeCopia").textContent = "No se pudo copiar automáticamente.";
+    document.getElementById("mensajeCopia").textContent =
+      "No se pudo copiar automáticamente.";
   }
 }
 
-/* INICIAR PÁGINA */
+/* INICIAR LA PÁGINA */
 async function iniciarPagina() {
-  await cargarCatalogo();
+  if(!window.supabase || !window.supabase.createClient) {
+    mostrarErrorCatalogo(
+      "No se pudo cargar la conexión de Supabase. Actualiza la página e inténtalo nuevamente."
+    );
+    return;
+  }
 
-  const {data} = await supabase.auth.getSession();
+  try {
+    supabase = window.supabase.createClient(
+      URL_SUPABASE,
+      CLAVE_PUBLICA
+    );
 
-  if(data.session) {
-    await verificarAdministrador(data.session.user);
+    await cargarCatalogo();
+
+    const {data,error} = await supabase.auth.getSession();
+
+    if(error) {
+      console.error("Error al consultar la sesión:",error.message);
+      return;
+    }
+
+    if(data.session) {
+      await verificarAdministrador(data.session.user);
+    }
+
+  } catch(error) {
+    mostrarErrorCatalogo("Error al iniciar la página: " + error.message);
   }
 }
 
@@ -659,3 +679,4 @@ iniciarPagina();
 
 </body>
 </html>
+
