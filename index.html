@@ -1,0 +1,91 @@
+
+```html
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VELOR | Elegancia en cada detalle</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f1e8;color:#211e19;font-family:Arial,sans-serif}
+header{background:#111;color:#d5b66b;text-align:center;padding:35px 15px}
+.logo{font-family:Georgia,serif;font-size:48px;letter-spacing:9px;margin:0}
+.sub{letter-spacing:4px;font-size:10px;color:#eee}
+nav{text-align:center;padding:15px;background:#211e19}
+nav a{color:#d5b66b;text-decoration:none;margin:0 12px}
+.hero{text-align:center;padding:55px 15px;background:#e9e0cf}
+.hero h2{font:36px Georgia,serif}
+button{background:#b99a58;color:#111;border:0;padding:12px 18px;cursor:pointer;border-radius:3px;font-weight:bold}
+button:hover{background:#d5b66b}
+.container{max-width:1100px;margin:auto;padding:30px 18px}
+h2{text-align:center;font-family:Georgia,serif}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px}
+.card{background:white;padding:14px;border:1px solid #e2d7c3}
+.card img{width:100%;height:220px;object-fit:cover;background:#eee}
+.card h3{font-family:Georgia,serif}
+.price{font-weight:bold;color:#967638;font-size:19px}
+.quality{font-size:13px;color:#777}
+.copy{text-align:center;background:#171717;color:white;padding:35px 15px;margin-top:30px}
+.copy h2{color:#d5b66b}
+footer{text-align:center;background:#111;color:#aaa;padding:20px;font-size:12px}
+.admin{background:white;padding:22px;margin:30px auto;border:1px solid #ddd;max-width:700px}
+input,textarea{width:100%;padding:11px;margin:7px 0 14px;border:1px solid #ccc}
+label{font-size:13px;font-weight:bold}
+.hidden{display:none}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.actions button{font-size:12px}
+.notice{text-align:center;color:#967638;font-size:13px}
+</style>
+</head>
+
+<body>
+<header>
+<h1 class="logo">VELOR</h1>
+<p class="sub">ELEGANCIA EN CADA DETALLE</p>
+</header>
+
+<nav>
+<a href="#catalogo">Colección</a>
+<a href="#nosotros">Nosotros</a>
+<a href="#contacto">Contacto</a>
+</nav>
+
+<section class="hero">
+<h2>Detalles que marcan la diferencia</h2>
+<p>Descubre nuestra colección de manillas y accesorios.</p>
+<button onclick="document.getElementById('catalogo').scrollIntoView({behavior:'smooth'})">
+VER COLECCIÓN
+</button>
+</section>
+
+<main class="container" id="catalogo">
+<h2>Nuestra colección</h2>
+<p class="notice">Conoce nuestros productos, precios y acabados.</p>
+<div class="products" id="products">
+<p>Cargando colección...</p>
+</div>
+</main>
+
+<section class="container" id="nosotros">
+<h2>Sobre VELOR</h2>
+<p style="text-align:center;line-height:1.8">
+En VELOR creemos que los pequeños detalles hacen la diferencia.
+Descubre nuestros diseños, materiales y acabados.
+</p>
+</section>
+
+<section class="copy" id="contacto">
+<h2>¿Te gustó algún diseño?</h2>
+<p>Copia nuestro número y contáctanos por WhatsApp.</p>
+<button onclick="copiarWhatsApp()">COPIAR WHATSAPP</button>
+<p id="mensajeCopiado"></p>
+</section>
+
+<section class="admin">
+<h2>Administración VELOR</h2>
+
+<div id="login">
+<p>Acceso exclusivo para el administrador.</p>
+<label
