@@ -326,6 +326,112 @@
       letter-spacing: .08em;
     }
 
+
+
+    /* Detalle de producto estilo tienda: galería, precio, descripción y zoom */
+    .product-card { cursor: pointer; }
+    .product-detail-modal {
+      position: fixed; inset: 0; z-index: 1000; display: none;
+      align-items: center; justify-content: center; padding: 24px;
+      background: rgba(12,11,9,.78); backdrop-filter: blur(5px);
+    }
+    .product-detail-modal.open { display: flex; }
+    .product-detail-panel {
+      position: relative; width: min(1080px, 100%); max-height: min(90vh, 900px);
+      overflow: auto; display: grid; grid-template-columns: minmax(0,1.1fr) minmax(300px,.9fr);
+      background: var(--paper); box-shadow: 0 24px 90px rgba(0,0,0,.35);
+      animation: rise .25s ease both;
+    }
+    .detail-close {
+      position: absolute; top: 13px; right: 13px; z-index: 5; width: 42px; height: 42px;
+      border: 0; border-radius: 50%; color: var(--ink); background: rgba(255,253,248,.94);
+      font-size: 26px; line-height: 1;
+    }
+    .detail-gallery { min-width: 0; padding: 28px; background: #f0ece4; }
+    .detail-main-image-wrap {
+      position: relative; height: min(58vh, 590px); min-height: 300px; overflow: hidden;
+      display: grid; place-items: center; background: #e8e2d8; cursor: zoom-in;
+    }
+    .detail-main-image {
+      width: 100%; height: 100%; object-fit: contain; transition: transform .25s ease;
+    }
+    .detail-main-image.zoomed { transform: scale(2); cursor: zoom-out; }
+    .detail-nav {
+      position: absolute; top: 50%; transform: translateY(-50%); width: 42px; height: 42px;
+      border: 0; border-radius: 50%; color: var(--ink); background: rgba(255,253,248,.92); font-size: 27px;
+    }
+    .detail-nav.prev { left: 12px; } .detail-nav.next { right: 12px; }
+    .detail-thumbnails { display: flex; gap: 10px; overflow-x: auto; padding-top: 14px; }
+    .detail-thumbnail { flex: 0 0 68px; width: 68px; height: 78px; padding: 0; overflow: hidden; border: 1px solid #d2cabc; background: white; }
+    .detail-thumbnail.active { border: 2px solid var(--gold); }
+    .detail-thumbnail img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .detail-copy { padding: clamp(30px,5vw,65px); align-self: center; }
+    .detail-eyebrow { margin: 0 0 15px; color: #98743a; font-size: 10px; letter-spacing: .22em; text-transform: uppercase; }
+    .detail-name { margin: 0 0 15px; font: 500 clamp(28px,3vw,40px)/1.2 var(--serif); }
+    .detail-price { display: block; margin: 0 0 25px; color: #8a6b36; font-size: 23px; font-weight: 700; }
+    .detail-description-title { margin: 0 0 9px; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; }
+    .detail-description { margin: 0; color: #625d54; font-size: 15px; line-height: 1.9; white-space: pre-wrap; }
+    .detail-stock { margin: 24px 0 0; color: var(--muted); font-size: 12px; }
+    .detail-related {
+      grid-column: 1 / -1;
+      padding: 30px clamp(20px, 4vw, 46px) 38px;
+      border-top: 1px solid var(--line);
+      background: var(--paper);
+    }
+    .detail-related-title {
+      margin: 0 0 20px;
+      font: 400 clamp(22px, 2.5vw, 30px)/1.2 var(--serif);
+    }
+    .detail-related-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .related-product-card {
+      display: block;
+      min-width: 0;
+      padding: 0;
+      border: 0;
+      color: var(--ink);
+      background: transparent;
+      text-align: left;
+      cursor: pointer;
+    }
+    .related-product-card:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+    .related-product-image {
+      display: block;
+      width: 100%;
+      aspect-ratio: 1 / 1.12;
+      object-fit: cover;
+      background: #eae5dc;
+      transition: transform .25s ease;
+    }
+    .related-product-card:hover .related-product-image { transform: scale(1.025); }
+    .related-product-name {
+      display: block;
+      margin: 10px 0 5px;
+      font: 500 16px/1.35 var(--serif);
+      overflow-wrap: anywhere;
+    }
+    .related-product-price {
+      display: block;
+      color: #8a6b36;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    @media(max-width:760px) {
+      .product-detail-modal { padding: 10px; align-items: center; }
+      .product-detail-panel { display: block; width: min(560px,100%); max-height: 94vh; }
+      .detail-gallery { padding: 15px; }
+      .detail-main-image-wrap { height: min(43vh,430px); min-height: 230px; }
+      .detail-copy { padding: 24px 22px 30px; }
+      .detail-name { font-size: 29px; }
+      .detail-price { font-size: 21px; margin-bottom: 18px; }
+      .detail-related { padding: 24px 18px 28px; }
+      .detail-related-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 17px 12px; }
+      .related-product-name { font-size: 15px; }
+    }
+
     /* Panel administrativo */
     .admin-page { min-height: 100vh; padding: 36px clamp(16px, 5vw, 70px) 70px; background: #f4f1e9; }
     .admin-top { display: flex; align-items: center; justify-content: space-between; gap: 15px; margin-bottom: 28px; }
@@ -550,6 +656,33 @@
     </div>
   </section>
 
+
+  <div class="product-detail-modal" id="productDetailModal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Detalles del producto">
+    <div class="product-detail-panel" role="document">
+      <button class="detail-close" id="detailClose" type="button" aria-label="Cerrar">×</button>
+      <div class="detail-gallery">
+        <div class="detail-main-image-wrap" id="detailImageWrap" title="Haz clic en la imagen para ampliar">
+          <img class="detail-main-image" id="detailMainImage" alt="">
+          <button class="detail-nav prev" id="detailPrev" type="button" aria-label="Foto anterior">‹</button>
+          <button class="detail-nav next" id="detailNext" type="button" aria-label="Foto siguiente">›</button>
+        </div>
+        <div class="detail-thumbnails" id="detailThumbnails" aria-label="Seleccionar fotografía"></div>
+      </div>
+      <div class="detail-copy">
+        <p class="detail-eyebrow">VELOR · JOYERÍA Y ACCESORIOS</p>
+        <h2 class="detail-name" id="detailName"></h2>
+        <strong class="detail-price" id="detailPrice"></strong>
+        <h3 class="detail-description-title">Descripción</h3>
+        <p class="detail-description" id="detailDescription"></p>
+        <p class="detail-stock" id="detailStock"></p>
+      </div>
+      <section class="detail-related" id="detailRelatedSection" aria-label="Otros productos de VELOR" hidden>
+        <h3 class="detail-related-title">También te puede gustar</h3>
+        <div class="detail-related-grid" id="detailRelatedGrid"></div>
+      </section>
+    </div>
+  </div>
+
   <footer>
     <span>© <span id="year"></span> VELOR. Todos los derechos reservados.</span>
     <span>JOYERÍA · MANILLAS · ACCESORIOS</span>
@@ -580,6 +713,7 @@
       let currentImageUrl = "";
       let currentImageUrls = [];
       let publicCategories = [];
+      let publicProducts = [];
       let activeCategoryId = "";
 
       function showStatus(element, message, isError = false) {
@@ -654,6 +788,129 @@
         }
       }
 
+
+
+      let detailPhotos = [];
+      let detailPhotoIndex = 0;
+
+      function renderRelatedProducts(product) {
+        const section = $("detailRelatedSection");
+        const grid = $("detailRelatedGrid");
+        grid.replaceChildren();
+
+        const remaining = publicProducts.filter((item) => String(item.id) !== String(product.id));
+        const sameCategory = remaining.filter((item) =>
+          product.category_id && String(item.category_id) === String(product.category_id)
+        );
+        const sameCategoryIds = new Set(sameCategory.map((item) => String(item.id)));
+        const otherCategories = remaining.filter((item) => !sameCategoryIds.has(String(item.id)));
+        const recommendations = [...sameCategory, ...otherCategories].slice(0, 4);
+
+        if (!recommendations.length) {
+          section.hidden = true;
+          return;
+        }
+
+        recommendations.forEach((recommendedProduct) => {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "related-product-card";
+          button.setAttribute("aria-label", "Ver " + safeText(recommendedProduct.nombre));
+
+          const photoUrls = Array.isArray(recommendedProduct.image_urls)
+            ? recommendedProduct.image_urls.filter(Boolean)
+            : [];
+          const photo = photoUrls[0] || recommendedProduct.image_url || "";
+          const image = document.createElement("img");
+          image.className = "related-product-image";
+          image.loading = "lazy";
+          image.alt = safeText(recommendedProduct.nombre);
+          if (photo) image.src = photo;
+          button.appendChild(image);
+
+          const name = document.createElement("span");
+          name.className = "related-product-name";
+          name.textContent = safeText(recommendedProduct.nombre);
+          button.appendChild(name);
+
+          const price = document.createElement("span");
+          price.className = "related-product-price";
+          price.textContent = money.format(Number(recommendedProduct.precio) || 0);
+          button.appendChild(price);
+
+          button.addEventListener("click", () => {
+            openProductDetail(recommendedProduct);
+            $("productDetailModal").querySelector(".product-detail-panel").scrollTo({ top: 0, behavior: "smooth" });
+          });
+          grid.appendChild(button);
+        });
+
+        section.hidden = false;
+      }
+
+      function showDetailPhoto(index) {
+        if (!detailPhotos.length) return;
+        detailPhotoIndex = (index + detailPhotos.length) % detailPhotos.length;
+        const image = $("detailMainImage");
+        image.classList.remove("zoomed");
+        image.src = detailPhotos[detailPhotoIndex];
+        image.alt = "Fotografía " + (detailPhotoIndex + 1) + " del producto";
+        $("detailThumbnails").querySelectorAll(".detail-thumbnail").forEach((button, i) => {
+          button.classList.toggle("active", i === detailPhotoIndex);
+        });
+        $("detailPrev").hidden = detailPhotos.length < 2;
+        $("detailNext").hidden = detailPhotos.length < 2;
+      }
+
+      function openProductDetail(product) {
+        detailPhotos = Array.isArray(product.image_urls) && product.image_urls.length
+          ? product.image_urls.filter(Boolean).slice(0, 6)
+          : (product.image_url ? [product.image_url] : []);
+        detailPhotoIndex = 0;
+        const thumbnails = $("detailThumbnails");
+        thumbnails.replaceChildren();
+        detailPhotos.forEach((url, index) => {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "detail-thumbnail" + (index === 0 ? " active" : "");
+          button.setAttribute("aria-label", "Seleccionar fotografía " + (index + 1));
+          const thumb = document.createElement("img");
+          thumb.src = url;
+          thumb.alt = "";
+          button.appendChild(thumb);
+          button.addEventListener("click", () => showDetailPhoto(index));
+          thumbnails.appendChild(button);
+        });
+        $("detailName").textContent = safeText(product.nombre);
+        $("detailPrice").textContent = money.format(Number(product.precio) || 0);
+        $("detailDescription").textContent = safeText(product.descripcion) || "Una pieza especial de VELOR.";
+        $("detailStock").textContent = Number(product.stock) > 0
+          ? "Disponible · " + Number(product.stock) + (Number(product.stock) === 1 ? " unidad" : " unidades")
+          : "Agotado";
+        renderRelatedProducts(product);
+        const image = $("detailMainImage");
+        if (detailPhotos.length) {
+          showDetailPhoto(0);
+          image.hidden = false;
+          $("detailImageWrap").style.cursor = "zoom-in";
+        } else {
+          image.removeAttribute("src");
+          image.alt = "Imagen no disponible";
+          image.hidden = true;
+        }
+        $("productDetailModal").classList.add("open");
+        $("productDetailModal").setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+        $("detailClose").focus();
+      }
+
+      function closeProductDetail() {
+        $("productDetailModal").classList.remove("open");
+        $("productDetailModal").setAttribute("aria-hidden", "true");
+        document.body.style.overflow = "";
+        $("detailMainImage").classList.remove("zoomed");
+      }
+
       function renderCatalog(products) {
         const grid = $("productGrid");
         grid.replaceChildren();
@@ -675,6 +932,19 @@
         products.forEach((product) => {
           const card = document.createElement("article");
           card.className = "product-card";
+          card.setAttribute("role", "button");
+          card.setAttribute("tabindex", "0");
+          card.setAttribute("aria-label", "Ver detalles de " + safeText(product.nombre));
+          card.addEventListener("click", (event) => {
+            if (event.target.closest("button")) return;
+            openProductDetail(product);
+          });
+          card.addEventListener("keydown", (event) => {
+            if ((event.key === "Enter" || event.key === " ") && !event.target.closest("button")) {
+              event.preventDefault();
+              openProductDetail(product);
+            }
+          });
 
           const imageWrap = document.createElement("div");
           imageWrap.className = "product-image-wrap";
@@ -768,7 +1038,6 @@
             .select("id,nombre,descripcion,precio,stock,image_url,image_urls,sku,is_published,category_id,created_at,updated_at")
             .eq("is_published", true)
             .order("created_at", { ascending: false });
-          if (activeCategoryId) request.eq("category_id", activeCategoryId);
 
           const timeout = new Promise((_, reject) => {
             timeoutId = window.setTimeout(() => reject(new Error(
@@ -779,7 +1048,11 @@
           const result = await Promise.race([request, timeout]);
           window.clearTimeout(timeoutId);
           if (result.error) throw result.error;
-          renderCatalog(result.data || []);
+          publicProducts = result.data || [];
+          const visibleProducts = activeCategoryId
+            ? publicProducts.filter((product) => String(product.category_id) === String(activeCategoryId))
+            : publicProducts;
+          renderCatalog(visibleProducts);
         } catch (error) {
           window.clearTimeout(timeoutId);
           setCatalogError(error);
@@ -1125,6 +1398,22 @@
       }
 
       // Eventos de interfaz.
+      $("detailClose").addEventListener("click", closeProductDetail);
+      $("productDetailModal").addEventListener("click", (event) => {
+        if (event.target === $("productDetailModal")) closeProductDetail();
+      });
+      $("detailPrev").addEventListener("click", () => showDetailPhoto(detailPhotoIndex - 1));
+      $("detailNext").addEventListener("click", () => showDetailPhoto(detailPhotoIndex + 1));
+      $("detailImageWrap").addEventListener("click", (event) => {
+        if (event.target.closest("button")) return;
+        $("detailMainImage").classList.toggle("zoomed");
+      });
+      document.addEventListener("keydown", (event) => {
+        if (!$("productDetailModal").classList.contains("open")) return;
+        if (event.key === "Escape") closeProductDetail();
+        if (event.key === "ArrowLeft") showDetailPhoto(detailPhotoIndex - 1);
+        if (event.key === "ArrowRight") showDetailPhoto(detailPhotoIndex + 1);
+      });
       $("backToStoreButton").addEventListener("click", openStore);
       $("adminLogo").addEventListener("click", (event) => { event.preventDefault(); openStore(); });
       $("loginForm").addEventListener("submit", handleLogin);
