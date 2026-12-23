@@ -315,7 +315,7 @@ window.saveProduct=async function(){
   if(file){
     const ext=(file.name.split(".").pop()||"jpg").toLowerCase();
     const path=`${currentUser.id}/${Date.now()}.${ext}`;
-    const {error:uploadError}=await db.storage.from("productos").upload(path,file,{upsert:true});
+    const {error:uploadError}=await db.storage.from("productos").upload(path,file,{upsert:false});
     if(uploadError){
       $("productStatus").textContent="Error al subir imagen: "+uploadError.message;
       return;
@@ -369,7 +369,7 @@ window.deleteProduct=async function(id){
   await loadProducts();
 };
 
-db.auth.getSession().then(async ({data})=>{
+c
   if(data.session){
     currentUser=data.session.user;
     const {data:profile}=await db.from("profiles")
