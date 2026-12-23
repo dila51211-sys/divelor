@@ -164,7 +164,22 @@ section{padding:55px 6%}
 const SUPABASE_URL = "https://mrgkxqcfgifqzjsipadq.supabase.co";
 const SUPABASE_KEY = "sb_publishable_nGu6ZfkqVGTU7UnNvMPApw_cZ1rywzN";
 
+// Conexión pública: nunca utiliza la sesión del administrador.
+const publicDb = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY,
+  {
+    auth: {
+      persistSession: false,
+      autoRefreshToken: false,
+      detectSessionInUrl: false
+    }
+  }
+);
+
+// Conexión privada para las funciones de administración.
 const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
 let currentUser = null;
 let isAdmin = false;
 
@@ -187,7 +202,7 @@ async function loadProducts(){
   container.innerHTML = '<div class="empty">Cargando colección...</div>';
 
   try{
-    const {data,error} = await db.from("productos")
+    const {data,error} = await publicDb.from("productos")
       .select("id,nombre,descripcion,precio,image_url,stock")
       .eq("is_published",true)
       .order("created_at",{ascending:false});
@@ -425,7 +440,6 @@ window.deleteProduct=async function(id){
   await loadProducts();
 };
 
-// Recuperar la sesión anterior sin bloquear la carga pública.
 async function restoreSession(){
   try{
     const {data,error}=await db.auth.getSession();
@@ -460,11 +474,10 @@ db.auth.onAuthStateChange((event,session)=>{
   }
 });
 
-// La colección pública se carga sin esperar al administrador.
+// Carga pública independiente de la sesión del administrador.
 loadProducts();
 restoreSession();
 
-})();
 </script>
 </body>
 </html>
