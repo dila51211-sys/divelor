@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -6,6 +7,7 @@
 <title>VELOR | Joyería y accesorios</title>
 <meta name="description" content="VELOR. Joyería y accesorios para destacar tu estilo.">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
 :root{--black:#111;--gold:#c9a45c;--cream:#f7f4ed;--white:#fff;--muted:#777}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -55,9 +57,18 @@ footer{background:#111;color:#aaa;text-align:center;padding:25px;font-size:12px;
 .admin-item{padding:13px;border-bottom:1px solid #ddd;display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
 .admin-item button{padding:8px 11px;margin:2px}
 .status{font-size:13px;margin:12px 0;color:#9a7535}
-@media(max-width:650px){header{padding:0 4%;height:68px}.logo{font-size:23px;letter-spacing:4px}nav{gap:10px}nav a{font-size:11px}.hero{min-height:490px;padding:8% 6%}section{padding:55px 6%}.section-heading h2{font-size:31px}}
+@media(max-width:650px){
+header{padding:0 4%;height:68px}
+.logo{font-size:23px;letter-spacing:4px}
+nav{gap:10px}
+nav a{font-size:11px}
+.hero{min-height:490px;padding:8% 6%}
+section{padding:55px 6%}
+.section-heading h2{font-size:31px}
+}
 </style>
 </head>
+
 <body>
 
 <header>
@@ -119,8 +130,14 @@ footer{background:#111;color:#aaa;text-align:center;padding:25px;font-size:12px;
 <div class="modal" id="loginModal">
   <div class="modal-box">
     <h2>Acceso administrador</h2>
-    <div class="field"><label>Correo electrónico</label><input id="loginEmail" type="email" autocomplete="username"></div>
-    <div class="field"><label>Contraseña</label><input id="loginPassword" type="password" autocomplete="current-password"></div>
+    <div class="field">
+      <label>Correo electrónico</label>
+      <input id="loginEmail" type="email" autocomplete="username">
+    </div>
+    <div class="field">
+      <label>Contraseña</label>
+      <input id="loginPassword" type="password" autocomplete="current-password">
+    </div>
     <p class="status" id="loginStatus"></p>
     <div class="modal-actions">
       <button class="dark-btn" onclick="login()">Iniciar sesión</button>
@@ -133,6 +150,7 @@ footer{background:#111;color:#aaa;text-align:center;padding:25px;font-size:12px;
   <div class="modal-box">
     <h2 id="productModalTitle">Nuevo producto</h2>
     <input type="hidden" id="productId">
+
     <div class="field"><label>Nombre</label><input id="pName"></div>
     <div class="field"><label>Descripción</label><textarea id="pDescription"></textarea></div>
     <div class="field"><label>Precio (COP)</label><input id="pPrice" type="number" min="0"></div>
@@ -141,6 +159,7 @@ footer{background:#111;color:#aaa;text-align:center;padding:25px;font-size:12px;
     <div class="field"><label>Imagen del producto</label><input id="pImage" type="file" accept="image/*"></div>
     <div class="field"><label>O URL de imagen</label><input id="pImageUrl" type="url" placeholder="https://..."></div>
     <div class="field"><label><input id="pPublished" type="checkbox" checked> Publicar en la tienda</label></div>
+
     <p class="status" id="productStatus"></p>
     <div class="modal-actions">
       <button class="dark-btn" onclick="saveProduct()">Guardar producto</button>
@@ -157,6 +176,7 @@ const SUPABASE_URL = "https://mrgkxqcfgifqzjsipadq.supabase.co";
 const SUPABASE_KEY = "sb_publishable_nGu6ZfkqVGTU7UnNvMPApw_cZ1rywzN";
 
 const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
 let currentUser = null;
 let isAdmin = false;
 
@@ -164,13 +184,19 @@ const $ = id => document.getElementById(id);
 
 function money(value){
   return new Intl.NumberFormat("es-CO", {
-    style:"currency",currency:"COP",maximumFractionDigits:0
+    style:"currency",
+    currency:"COP",
+    maximumFractionDigits:0
   }).format(value || 0);
 }
 
 function safe(value){
   return String(value ?? "").replace(/[&<>"']/g, c => ({
-    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
   })[c]);
 }
 
@@ -184,7 +210,7 @@ async function loadProducts(){
     .order("created_at",{ascending:false});
 
   if(error){
-    console.error(error);
+    console.error("Error cargando productos:",error);
     container.innerHTML = '<div class="empty">No pudimos cargar los productos. Intenta nuevamente más tarde.</div>';
     return;
   }
@@ -210,27 +236,34 @@ window.openLogin = () => {
   $("loginModal").classList.add("active");
   $("loginStatus").textContent="";
 };
+
 window.closeLogin = () => $("loginModal").classList.remove("active");
 window.closeProduct = () => $("productModal").classList.remove("active");
 
 window.login = async function(){
   const email=$("loginEmail").value.trim();
   const password=$("loginPassword").value;
+
   $("loginStatus").textContent="Verificando acceso...";
 
   const {data,error}=await db.auth.signInWithPassword({email,password});
+
   if(error){
     $("loginStatus").textContent="No se pudo iniciar sesión: "+error.message;
     return;
   }
 
   currentUser=data.user;
+
   const {data:profile,error:profileError}=await db.from("profiles")
-    .select("role").eq("id",currentUser.id).maybeSingle();
+    .select("role")
+    .eq("id",currentUser.id)
+    .maybeSingle();
 
   if(profileError || !profile || profile.role!=="admin"){
     await db.auth.signOut();
     currentUser=null;
+    isAdmin=false;
     $("loginStatus").textContent="Esta cuenta no tiene permisos de administrador.";
     return;
   }
@@ -239,6 +272,7 @@ window.login = async function(){
   closeLogin();
   $("adminPanel").style.display="block";
   $("adminStatus").textContent="Sesión iniciada correctamente.";
+
   await loadAdminProducts();
   $("adminPanel").scrollIntoView({behavior:"smooth"});
 };
@@ -252,8 +286,10 @@ window.logout=async function(){
 
 async function loadAdminProducts(){
   if(!isAdmin)return;
+
   const {data,error}=await db.from("productos")
-    .select("*").order("created_at",{ascending:false});
+    .select("*")
+    .order("created_at",{ascending:false});
 
   if(error){
     $("adminProducts").textContent="Error al cargar productos: "+error.message;
@@ -262,8 +298,10 @@ async function loadAdminProducts(){
 
   $("adminProducts").innerHTML=(data||[]).map(p=>`
     <div class="admin-item">
-      <div><strong>${safe(p.nombre)}</strong><br>
-      ${money(p.precio)} · ${p.is_published?"Publicado":"Oculto"}</div>
+      <div>
+        <strong>${safe(p.nombre)}</strong><br>
+        ${money(p.precio)} · ${p.is_published?"Publicado":"Oculto"}
+      </div>
       <div>
         <button class="light-btn" onclick="editProduct('${p.id}')">Editar</button>
         <button class="light-btn" onclick="togglePublish('${p.id}',${!p.is_published})">${p.is_published?"Ocultar":"Publicar"}</button>
@@ -289,8 +327,16 @@ window.newProduct=function(){
 };
 
 window.editProduct=async function(id){
-  const {data,error}=await db.from("productos").select("*").eq("id",id).single();
-  if(error){alert(error.message);return;}
+  const {data,error}=await db.from("productos")
+    .select("*")
+    .eq("id",id)
+    .single();
+
+  if(error){
+    alert(error.message);
+    return;
+  }
+
   $("productModalTitle").textContent="Editar producto";
   $("productId").value=data.id;
   $("pName").value=data.nombre||"";
@@ -306,20 +352,71 @@ window.editProduct=async function(id){
 };
 
 window.saveProduct=async function(){
-  if(!isAdmin)return;
-  $("productStatus").textContent="Guardando...";
+  if(!isAdmin || !currentUser){
+    $("productStatus").textContent="Inicia sesión como administrador antes de guardar.";
+    return;
+  }
+
+  $("productStatus").textContent="Comprobando sesión...";
+
+  // Comprobar que Supabase conserve la sesión del administrador.
+  const {data:sessionData,error:sessionError}=await db.auth.getSession();
+
+  if(sessionError || !sessionData?.session){
+    $("productStatus").textContent="Tu sesión no está activa. Cierra sesión e inicia nuevamente.";
+    return;
+  }
+
+  if(currentUser.id !== sessionData.session.user.id){
+    $("productStatus").textContent="La sesión no coincide con el usuario administrador. Vuelve a iniciar sesión.";
+    return;
+  }
+
+  // Comprobar nuevamente el rol de administrador.
+  const {data:profile,error:profileError}=await db.from("profiles")
+    .select("role")
+    .eq("id",currentUser.id)
+    .maybeSingle();
+
+  if(profileError || !profile || profile.role!=="admin"){
+    $("productStatus").textContent="No se pudo verificar el permiso de administrador.";
+    return;
+  }
+
   const id=$("productId").value;
   let imageUrl=$("pImageUrl").value.trim();
   const file=$("pImage").files[0];
 
   if(file){
+    if(!file.type.startsWith("image/")){
+      $("productStatus").textContent="Selecciona un archivo de imagen válido.";
+      return;
+    }
+
+    if(file.size > 5*1024*1024){
+      $("productStatus").textContent="La imagen debe pesar menos de 5 MB.";
+      return;
+    }
+
+    $("productStatus").textContent="Subiendo imagen...";
+
     const ext=(file.name.split(".").pop()||"jpg").toLowerCase();
     const path=`${currentUser.id}/${Date.now()}.${ext}`;
-    const {error:uploadError}=await db.storage.from("productos").upload(path,file,{upsert:false});
+
+    console.log("Sesión activa:",!!sessionData.session);
+    console.log("Usuario administrador:",!!currentUser);
+    console.log("Usuarios coinciden:",currentUser.id===sessionData.session.user.id);
+
+    const {error:uploadError}=await db.storage
+      .from("productos")
+      .upload(path,file,{upsert:false});
+
     if(uploadError){
+      console.error("Error de almacenamiento:",uploadError);
       $("productStatus").textContent="Error al subir imagen: "+uploadError.message;
       return;
     }
+
     const {data:urlData}=db.storage.from("productos").getPublicUrl(path);
     imageUrl=urlData.publicUrl;
   }
@@ -339,6 +436,13 @@ window.saveProduct=async function(){
     return;
   }
 
+  if(!Number.isInteger(product.stock) || product.stock<0){
+    $("productStatus").textContent="Escribe una cantidad de existencias válida.";
+    return;
+  }
+
+  $("productStatus").textContent="Guardando producto...";
+
   const result=id
     ? await db.from("productos").update(product).eq("id",id)
     : await db.from("productos").insert(product);
@@ -355,34 +459,75 @@ window.saveProduct=async function(){
 
 window.togglePublish=async function(id,value){
   if(!isAdmin)return;
-  const {error}=await db.from("productos").update({is_published:value}).eq("id",id);
-  if(error){alert(error.message);return;}
+
+  const {error}=await db.from("productos")
+    .update({is_published:value})
+    .eq("id",id);
+
+  if(error){
+    alert(error.message);
+    return;
+  }
+
   await loadAdminProducts();
   await loadProducts();
 };
 
 window.deleteProduct=async function(id){
   if(!isAdmin || !confirm("¿Seguro que quieres eliminar este producto?"))return;
-  const {error}=await db.from("productos").delete().eq("id",id);
-  if(error){alert(error.message);return;}
+
+  const {error}=await db.from("productos")
+    .delete()
+    .eq("id",id);
+
+  if(error){
+    alert(error.message);
+    return;
+  }
+
   await loadAdminProducts();
   await loadProducts();
 };
 
-c
+// Recuperar la sesión si el administrador ya había iniciado sesión.
+async function restoreSession(){
+  const {data,error}=await db.auth.getSession();
+
+  if(error){
+    console.error("Error recuperando sesión:",error);
+    return;
+  }
+
   if(data.session){
     currentUser=data.session.user;
-    const {data:profile}=await db.from("profiles")
-      .select("role").eq("id",currentUser.id).maybeSingle();
-    if(profile?.role==="admin"){
+
+    const {data:profile,error:profileError}=await db.from("profiles")
+      .select("role")
+      .eq("id",currentUser.id)
+      .maybeSingle();
+
+    if(!profileError && profile?.role==="admin"){
       isAdmin=true;
       $("adminPanel").style.display="block";
+      $("adminStatus").textContent="Sesión de administrador recuperada.";
       await loadAdminProducts();
+    }else{
+      currentUser=null;
+      isAdmin=false;
     }
+  }
+}
+
+db.auth.onAuthStateChange((event,session)=>{
+  if(event==="SIGNED_OUT"){
+    currentUser=null;
+    isAdmin=false;
+    $("adminPanel").style.display="none";
   }
 });
 
 loadProducts();
+restoreSession();
 
 })();
 </script>
