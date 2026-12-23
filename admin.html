@@ -890,7 +890,7 @@
           const file = $("categoryPhoto").files[0];
           if (file) {
             if (!file.type.startsWith("image/")) throw new Error("Selecciona un archivo de imagen válido.");
-            if (file.size > 8 * 1024 * 1024) throw new Error("La foto de la categoría supera el límite de 8 MB.");
+            if (file.size > 50 * 1024 * 1024) throw new Error("La foto de la categoría supera el límite de 50 MB.");
             showStatus(message, "Subiendo la foto de la categoría…");
             categoryImageUrl = await uploadImageFile(file, "categorias");
           }
@@ -1033,7 +1033,7 @@
         $("productPublished").checked = true;
         $("formTitle").textContent = "Agregar producto";
         $("saveProductButton").textContent = "Guardar producto";
-        $("currentImageText").textContent = "Selecciona hasta 6 fotos JPG, PNG, WEBP o GIF (máximo 8 MB cada una).";
+        $("currentImageText").textContent = "Selecciona hasta 6 fotos JPG, PNG, WEBP o GIF (máximo 50 MB cada una).";
         $("productImage").value = "";
         pendingImageFiles = [];
         $("productCategory").value = "";
@@ -1075,8 +1075,8 @@
         if (!file.type.startsWith("image/")) {
           throw new Error("El archivo seleccionado no parece ser una imagen.");
         }
-        const maxBytes = 8 * 1024 * 1024;
-        if (file.size > maxBytes) throw new Error("La imagen supera el límite recomendado de 8 MB.");
+        const maxBytes = 50 * 1024 * 1024;
+        if (file.size > maxBytes) throw new Error("La imagen supera el límite permitido de 50 MB.");
 
         const extension = (file.name.split(".").pop() || "jpg").toLowerCase().replace(/[^a-z0-9]/g, "");
         const uniqueId = (window.crypto && typeof window.crypto.randomUUID === "function")
@@ -1211,8 +1211,8 @@
           showStatus($("adminMessage"), "Máximo 6 fotos por producto. Puedes agregar " + Math.max(0, 6-currentImageUrls.length-pendingImageFiles.length) + " más.", true);
           return;
         }
-        const tooLarge = selected.find(file => file.size > 8 * 1024 * 1024);
-        if (tooLarge) { $("productImage").value = ""; showStatus($("adminMessage"), "Cada fotografía debe pesar máximo 8 MB.", true); return; }
+        const tooLarge = selected.find(file => file.size > 50 * 1024 * 1024);
+        if (tooLarge) { $("productImage").value = ""; showStatus($("adminMessage"), "Cada fotografía debe pesar máximo 50 MB.", true); return; }
         pendingImageFiles.push(...selected);
         $("productImage").value = "";
         $("currentImageText").textContent = currentImageUrls.length + " foto(s) guardadas + " + pendingImageFiles.length + " nueva(s) seleccionada(s). Puedes volver a elegir fotos para acumular más.";
