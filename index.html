@@ -7,7 +7,6 @@
 <title>VELOR | Joyería y accesorios</title>
 <meta name="description" content="VELOR. Joyería y accesorios para destacar tu estilo.">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <style>
 :root{--black:#111;--gold:#c9a45c;--cream:#f7f4ed;--white:#fff;--muted:#777}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -68,115 +67,104 @@ section{padding:55px 6%}
 }
 </style>
 </head>
-
 <body>
 
 <header>
-  <div class="logo">VELOR</div>
-  <nav>
-    <a href="#inicio">INICIO</a>
-    <a href="#coleccion">COLECCIÓN</a>
-    <a href="#contacto">CONTACTO</a>
-    <button class="admin-btn" onclick="openLogin()">ADMIN</button>
-  </nav>
+<div class="logo">VELOR</div>
+<nav>
+<a href="#inicio">INICIO</a>
+<a href="#coleccion">COLECCIÓN</a>
+<a href="#contacto">CONTACTO</a>
+<button class="admin-btn" onclick="openLogin()">ADMIN</button>
+</nav>
 </header>
 
 <main>
 <section class="hero" id="inicio">
-  <div class="hero-content">
-    <div class="eyebrow">ELEGANCIA EN CADA DETALLE</div>
-    <h1>Tu estilo.<br>Tu esencia.</h1>
-    <p>Descubre accesorios diseñados para acompañarte y hacer que cada detalle cuente. VELOR, una forma de expresar quién eres.</p>
-    <a href="#coleccion" class="gold-btn">DESCUBRIR COLECCIÓN</a>
-  </div>
+<div class="hero-content">
+<div class="eyebrow">ELEGANCIA EN CADA DETALLE</div>
+<h1>Tu estilo.<br>Tu esencia.</h1>
+<p>Descubre accesorios diseñados para acompañarte y hacer que cada detalle cuente. VELOR, una forma de expresar quién eres.</p>
+<a href="#coleccion" class="gold-btn">DESCUBRIR COLECCIÓN</a>
+</div>
 </section>
 
 <section id="coleccion">
-  <div class="section-heading">
-    <small>SELECCIÓN VELOR</small>
-    <h2>Nuestra colección</h2>
-  </div>
-  <div class="products" id="products">
-    <div class="empty">Cargando colección...</div>
-  </div>
+<div class="section-heading">
+<small>SELECCIÓN VELOR</small>
+<h2>Nuestra colección</h2>
+</div>
+<div class="products" id="products">
+<div class="empty">Cargando colección...</div>
+</div>
 </section>
 
 <section class="about">
-  <div class="eyebrow">SOBRE NOSOTROS</div>
-  <div class="section-heading"><h2>Más que un accesorio</h2></div>
-  <p>En VELOR creemos que los pequeños detalles hacen la diferencia. Creamos un espacio para descubrir accesorios que reflejan personalidad, estilo y autenticidad.</p>
+<div class="eyebrow">SOBRE NOSOTROS</div>
+<div class="section-heading"><h2>Más que un accesorio</h2></div>
+<p>En VELOR creemos que los pequeños detalles hacen la diferencia. Creamos un espacio para descubrir accesorios que reflejan personalidad, estilo y autenticidad.</p>
 </section>
 
 <section class="contact" id="contacto">
-  <div class="section-heading">
-    <small>ESTAMOS PARA TI</small>
-    <h2>Hablemos</h2>
-  </div>
-  <p>¿Te gustó algo de nuestra colección? Escríbenos y te ayudaremos.</p>
-  <a class="gold-btn" href="https://wa.me/573023495009" target="_blank" rel="noopener">CONTACTAR POR WHATSAPP</a>
+<div class="section-heading">
+<small>ESTAMOS PARA TI</small>
+<h2>Hablemos</h2>
+</div>
+<p>¿Te gustó algo de nuestra colección? Escríbenos y te ayudaremos.</p>
+<a class="gold-btn" href="https://wa.me/573023495009" target="_blank" rel="noopener">CONTACTAR POR WHATSAPP</a>
 </section>
 </main>
 
 <section id="adminPanel">
-  <h2>Administrar productos</h2>
-  <p class="status" id="adminStatus"></p>
-  <button class="dark-btn" onclick="newProduct()">Agregar producto</button>
-  <button class="light-btn" onclick="logout()">Cerrar sesión</button>
-  <div id="adminProducts"></div>
+<h2>Administrar productos</h2>
+<p class="status" id="adminStatus"></p>
+<button class="dark-btn" onclick="newProduct()">Agregar producto</button>
+<button class="light-btn" onclick="logout()">Cerrar sesión</button>
+<div id="adminProducts"></div>
 </section>
 
 <footer>© 2026 VELOR — JOYERÍA Y ACCESORIOS</footer>
 
 <div class="modal" id="loginModal">
-  <div class="modal-box">
-    <h2>Acceso administrador</h2>
-    <div class="field">
-      <label>Correo electrónico</label>
-      <input id="loginEmail" type="email" autocomplete="username">
-    </div>
-    <div class="field">
-      <label>Contraseña</label>
-      <input id="loginPassword" type="password" autocomplete="current-password">
-    </div>
-    <p class="status" id="loginStatus"></p>
-    <div class="modal-actions">
-      <button class="dark-btn" onclick="login()">Iniciar sesión</button>
-      <button class="light-btn" onclick="closeLogin()">Cancelar</button>
-    </div>
-  </div>
+<div class="modal-box">
+<h2>Acceso administrador</h2>
+<div class="field"><label>Correo electrónico</label><input id="loginEmail" type="email" autocomplete="username"></div>
+<div class="field"><label>Contraseña</label><input id="loginPassword" type="password" autocomplete="current-password"></div>
+<p class="status" id="loginStatus"></p>
+<div class="modal-actions">
+<button class="dark-btn" onclick="login()">Iniciar sesión</button>
+<button class="light-btn" onclick="closeLogin()">Cancelar</button>
+</div>
+</div>
 </div>
 
 <div class="modal" id="productModal">
-  <div class="modal-box">
-    <h2 id="productModalTitle">Nuevo producto</h2>
-    <input type="hidden" id="productId">
-
-    <div class="field"><label>Nombre</label><input id="pName"></div>
-    <div class="field"><label>Descripción</label><textarea id="pDescription"></textarea></div>
-    <div class="field"><label>Precio (COP)</label><input id="pPrice" type="number" min="0"></div>
-    <div class="field"><label>Existencias</label><input id="pStock" type="number" min="0" value="0"></div>
-    <div class="field"><label>Referencia / SKU</label><input id="pSku"></div>
-    <div class="field"><label>Imagen del producto</label><input id="pImage" type="file" accept="image/*"></div>
-    <div class="field"><label>O URL de imagen</label><input id="pImageUrl" type="url" placeholder="https://..."></div>
-    <div class="field"><label><input id="pPublished" type="checkbox" checked> Publicar en la tienda</label></div>
-
-    <p class="status" id="productStatus"></p>
-    <div class="modal-actions">
-      <button class="dark-btn" onclick="saveProduct()">Guardar producto</button>
-      <button class="light-btn" onclick="closeProduct()">Cancelar</button>
-    </div>
-  </div>
+<div class="modal-box">
+<h2 id="productModalTitle">Nuevo producto</h2>
+<input type="hidden" id="productId">
+<div class="field"><label>Nombre</label><input id="pName"></div>
+<div class="field"><label>Descripción</label><textarea id="pDescription"></textarea></div>
+<div class="field"><label>Precio (COP)</label><input id="pPrice" type="number" min="0"></div>
+<div class="field"><label>Existencias</label><input id="pStock" type="number" min="0" value="0"></div>
+<div class="field"><label>Referencia / SKU</label><input id="pSku"></div>
+<div class="field"><label>Imagen del producto</label><input id="pImage" type="file" accept="image/*"></div>
+<div class="field"><label>O URL de imagen</label><input id="pImageUrl" type="url" placeholder="https://..."></div>
+<div class="field"><label><input id="pPublished" type="checkbox" checked> Publicar en la tienda</label></div>
+<p class="status" id="productStatus"></p>
+<div class="modal-actions">
+<button class="dark-btn" onclick="saveProduct()">Guardar producto</button>
+<button class="light-btn" onclick="closeProduct()">Cancelar</button>
+</div>
+</div>
 </div>
 
 <script>
-(function(){
 "use strict";
 
 const SUPABASE_URL = "https://mrgkxqcfgifqzjsipadq.supabase.co";
 const SUPABASE_KEY = "sb_publishable_nGu6ZfkqVGTU7UnNvMPApw_cZ1rywzN";
 
 const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-
 let currentUser = null;
 let isAdmin = false;
 
@@ -184,19 +172,13 @@ const $ = id => document.getElementById(id);
 
 function money(value){
   return new Intl.NumberFormat("es-CO", {
-    style:"currency",
-    currency:"COP",
-    maximumFractionDigits:0
+    style:"currency",currency:"COP",maximumFractionDigits:0
   }).format(value || 0);
 }
 
 function safe(value){
   return String(value ?? "").replace(/[&<>"']/g, c => ({
-    "&":"&amp;",
-    "<":"&lt;",
-    ">":"&gt;",
-    '"':"&quot;",
-    "'":"&#39;"
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
   })[c]);
 }
 
@@ -204,77 +186,79 @@ async function loadProducts(){
   const container = $("products");
   container.innerHTML = '<div class="empty">Cargando colección...</div>';
 
-  const {data,error} = await db.from("productos")
-    .select("id,nombre,descripcion,precio,image_url,stock")
-    .eq("is_published",true)
-    .order("created_at",{ascending:false});
+  try{
+    const {data,error} = await db.from("productos")
+      .select("id,nombre,descripcion,precio,image_url,stock")
+      .eq("is_published",true)
+      .order("created_at",{ascending:false});
 
-  if(error){
+    if(error) throw error;
+
+    if(!data || data.length===0){
+      container.innerHTML='<div class="empty">Pronto tendremos productos disponibles. ¡Vuelve a visitarnos!</div>';
+      return;
+    }
+
+    container.innerHTML=data.map(p=>`
+      <article class="product">
+        <img src="${safe(p.image_url || 'https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=700&q=80')}" alt="${safe(p.nombre)}" loading="lazy">
+        <div class="product-info">
+          <h3>${safe(p.nombre)}</h3>
+          <p>${safe(p.descripcion || "")}</p>
+          <span class="price">${money(p.precio)}</span>
+        </div>
+      </article>
+    `).join("");
+  }catch(error){
     console.error("Error cargando productos:",error);
-    container.innerHTML = '<div class="empty">No pudimos cargar los productos. Intenta nuevamente más tarde.</div>';
-    return;
+    container.innerHTML='<div class="empty">Error al cargar productos. Revisa la conexión e inténtalo nuevamente.</div>';
   }
-
-  if(!data || data.length===0){
-    container.innerHTML = '<div class="empty">Pronto tendremos productos disponibles. ¡Vuelve a visitarnos!</div>';
-    return;
-  }
-
-  container.innerHTML = data.map(p => `
-    <article class="product">
-      <img src="${safe(p.image_url || 'https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=700&q=80')}" alt="${safe(p.nombre)}" loading="lazy">
-      <div class="product-info">
-        <h3>${safe(p.nombre)}</h3>
-        <p>${safe(p.descripcion || "")}</p>
-        <span class="price">${money(p.precio)}</span>
-      </div>
-    </article>
-  `).join("");
 }
 
-window.openLogin = () => {
+window.openLogin=function(){
   $("loginModal").classList.add("active");
   $("loginStatus").textContent="";
 };
 
-window.closeLogin = () => $("loginModal").classList.remove("active");
-window.closeProduct = () => $("productModal").classList.remove("active");
+window.closeLogin=function(){
+  $("loginModal").classList.remove("active");
+};
 
-window.login = async function(){
+window.closeProduct=function(){
+  $("productModal").classList.remove("active");
+};
+
+window.login=async function(){
   const email=$("loginEmail").value.trim();
   const password=$("loginPassword").value;
-
   $("loginStatus").textContent="Verificando acceso...";
 
-  const {data,error}=await db.auth.signInWithPassword({email,password});
+  try{
+    const {data,error}=await db.auth.signInWithPassword({email,password});
+    if(error) throw error;
 
-  if(error){
+    currentUser=data.user;
+
+    const {data:profile,error:profileError}=await db.from("profiles")
+      .select("role").eq("id",currentUser.id).maybeSingle();
+
+    if(profileError || !profile || profile.role!=="admin"){
+      await db.auth.signOut();
+      currentUser=null;
+      isAdmin=false;
+      $("loginStatus").textContent="Esta cuenta no tiene permisos de administrador.";
+      return;
+    }
+
+    isAdmin=true;
+    closeLogin();
+    $("adminPanel").style.display="block";
+    $("adminStatus").textContent="Sesión iniciada correctamente.";
+    await loadAdminProducts();
+    $("adminPanel").scrollIntoView({behavior:"smooth"});
+  }catch(error){
     $("loginStatus").textContent="No se pudo iniciar sesión: "+error.message;
-    return;
   }
-
-  currentUser=data.user;
-
-  const {data:profile,error:profileError}=await db.from("profiles")
-    .select("role")
-    .eq("id",currentUser.id)
-    .maybeSingle();
-
-  if(profileError || !profile || profile.role!=="admin"){
-    await db.auth.signOut();
-    currentUser=null;
-    isAdmin=false;
-    $("loginStatus").textContent="Esta cuenta no tiene permisos de administrador.";
-    return;
-  }
-
-  isAdmin=true;
-  closeLogin();
-  $("adminPanel").style.display="block";
-  $("adminStatus").textContent="Sesión iniciada correctamente.";
-
-  await loadAdminProducts();
-  $("adminPanel").scrollIntoView({behavior:"smooth"});
 };
 
 window.logout=async function(){
@@ -288,8 +272,7 @@ async function loadAdminProducts(){
   if(!isAdmin)return;
 
   const {data,error}=await db.from("productos")
-    .select("*")
-    .order("created_at",{ascending:false});
+    .select("*").order("created_at",{ascending:false});
 
   if(error){
     $("adminProducts").textContent="Error al cargar productos: "+error.message;
@@ -298,10 +281,8 @@ async function loadAdminProducts(){
 
   $("adminProducts").innerHTML=(data||[]).map(p=>`
     <div class="admin-item">
-      <div>
-        <strong>${safe(p.nombre)}</strong><br>
-        ${money(p.precio)} · ${p.is_published?"Publicado":"Oculto"}
-      </div>
+      <div><strong>${safe(p.nombre)}</strong><br>
+      ${money(p.precio)} · ${p.is_published?"Publicado":"Oculto"}</div>
       <div>
         <button class="light-btn" onclick="editProduct('${p.id}')">Editar</button>
         <button class="light-btn" onclick="togglePublish('${p.id}',${!p.is_published})">${p.is_published?"Ocultar":"Publicar"}</button>
@@ -327,15 +308,8 @@ window.newProduct=function(){
 };
 
 window.editProduct=async function(id){
-  const {data,error}=await db.from("productos")
-    .select("*")
-    .eq("id",id)
-    .single();
-
-  if(error){
-    alert(error.message);
-    return;
-  }
+  const {data,error}=await db.from("productos").select("*").eq("id",id).single();
+  if(error){alert(error.message);return;}
 
   $("productModalTitle").textContent="Editar producto";
   $("productId").value=data.id;
@@ -353,168 +327,128 @@ window.editProduct=async function(id){
 
 window.saveProduct=async function(){
   if(!isAdmin || !currentUser){
-    $("productStatus").textContent="Inicia sesión como administrador antes de guardar.";
+    $("productStatus").textContent="Inicia sesión como administrador.";
     return;
   }
 
   $("productStatus").textContent="Comprobando sesión...";
 
-  // Comprobar que Supabase conserve la sesión del administrador.
-  const {data:sessionData,error:sessionError}=await db.auth.getSession();
+  try{
+    const {data:sessionData,error:sessionError}=await db.auth.getSession();
 
-  if(sessionError || !sessionData?.session){
-    $("productStatus").textContent="Tu sesión no está activa. Cierra sesión e inicia nuevamente.";
-    return;
-  }
-
-  if(currentUser.id !== sessionData.session.user.id){
-    $("productStatus").textContent="La sesión no coincide con el usuario administrador. Vuelve a iniciar sesión.";
-    return;
-  }
-
-  // Comprobar nuevamente el rol de administrador.
-  const {data:profile,error:profileError}=await db.from("profiles")
-    .select("role")
-    .eq("id",currentUser.id)
-    .maybeSingle();
-
-  if(profileError || !profile || profile.role!=="admin"){
-    $("productStatus").textContent="No se pudo verificar el permiso de administrador.";
-    return;
-  }
-
-  const id=$("productId").value;
-  let imageUrl=$("pImageUrl").value.trim();
-  const file=$("pImage").files[0];
-
-  if(file){
-    if(!file.type.startsWith("image/")){
-      $("productStatus").textContent="Selecciona un archivo de imagen válido.";
-      return;
+    if(sessionError || !sessionData.session){
+      throw new Error("La sesión no está activa. Inicia sesión nuevamente.");
     }
 
-    if(file.size > 5*1024*1024){
-      $("productStatus").textContent="La imagen debe pesar menos de 5 MB.";
-      return;
+    if(currentUser.id!==sessionData.session.user.id){
+      throw new Error("La sesión no coincide con el usuario administrador.");
     }
 
-    $("productStatus").textContent="Subiendo imagen...";
+    const {data:profile,error:profileError}=await db.from("profiles")
+      .select("role").eq("id",currentUser.id).maybeSingle();
 
-    const ext=(file.name.split(".").pop()||"jpg").toLowerCase();
-    const path=`${currentUser.id}/${Date.now()}.${ext}`;
-
-    console.log("Sesión activa:",!!sessionData.session);
-    console.log("Usuario administrador:",!!currentUser);
-    console.log("Usuarios coinciden:",currentUser.id===sessionData.session.user.id);
-
-    const {error:uploadError}=await db.storage
-      .from("productos")
-      .upload(path,file,{upsert:false});
-
-    if(uploadError){
-      console.error("Error de almacenamiento:",uploadError);
-      $("productStatus").textContent="Error al subir imagen: "+uploadError.message;
-      return;
+    if(profileError || !profile || profile.role!=="admin"){
+      throw new Error("No se pudo verificar el permiso de administrador.");
     }
 
-    const {data:urlData}=db.storage.from("productos").getPublicUrl(path);
-    imageUrl=urlData.publicUrl;
+    const id=$("productId").value;
+    let imageUrl=$("pImageUrl").value.trim();
+    const file=$("pImage").files[0];
+
+    if(file){
+      if(!file.type.startsWith("image/")) throw new Error("Selecciona una imagen válida.");
+      if(file.size>5*1024*1024) throw new Error("La imagen debe pesar menos de 5 MB.");
+
+      $("productStatus").textContent="Subiendo imagen...";
+
+      const ext=(file.name.split(".").pop()||"jpg").toLowerCase();
+      const path=`${currentUser.id}/${Date.now()}.${ext}`;
+
+      const {error:uploadError}=await db.storage.from("productos")
+        .upload(path,file,{upsert:false});
+
+      if(uploadError) throw new Error("Error al subir imagen: "+uploadError.message);
+
+      const {data:urlData}=db.storage.from("productos").getPublicUrl(path);
+      imageUrl=urlData.publicUrl;
+    }
+
+    const product={
+      nombre:$("pName").value.trim(),
+      descripcion:$("pDescription").value.trim(),
+      precio:Number($("pPrice").value),
+      stock:Number($("pStock").value),
+      sku:$("pSku").value.trim()||null,
+      image_url:imageUrl||null,
+      is_published:$("pPublished").checked
+    };
+
+    if(!product.nombre || !Number.isFinite(product.precio) || product.precio<0){
+      throw new Error("Escribe un nombre y un precio válido.");
+    }
+
+    if(!Number.isInteger(product.stock) || product.stock<0){
+      throw new Error("Escribe una cantidad de existencias válida.");
+    }
+
+    $("productStatus").textContent="Guardando producto...";
+
+    const result=id
+      ? await db.from("productos").update(product).eq("id",id)
+      : await db.from("productos").insert(product);
+
+    if(result.error) throw result.error;
+
+    closeProduct();
+    await loadAdminProducts();
+    await loadProducts();
+
+  }catch(error){
+    console.error("Error guardando producto:",error);
+    $("productStatus").textContent=error.message;
   }
-
-  const product={
-    nombre:$("pName").value.trim(),
-    descripcion:$("pDescription").value.trim(),
-    precio:Number($("pPrice").value),
-    stock:Number($("pStock").value),
-    sku:$("pSku").value.trim()||null,
-    image_url:imageUrl||null,
-    is_published:$("pPublished").checked
-  };
-
-  if(!product.nombre || !Number.isFinite(product.precio) || product.precio<0){
-    $("productStatus").textContent="Escribe un nombre y un precio válido.";
-    return;
-  }
-
-  if(!Number.isInteger(product.stock) || product.stock<0){
-    $("productStatus").textContent="Escribe una cantidad de existencias válida.";
-    return;
-  }
-
-  $("productStatus").textContent="Guardando producto...";
-
-  const result=id
-    ? await db.from("productos").update(product).eq("id",id)
-    : await db.from("productos").insert(product);
-
-  if(result.error){
-    $("productStatus").textContent="No se pudo guardar: "+result.error.message;
-    return;
-  }
-
-  closeProduct();
-  await loadAdminProducts();
-  await loadProducts();
 };
 
 window.togglePublish=async function(id,value){
   if(!isAdmin)return;
-
-  const {error}=await db.from("productos")
-    .update({is_published:value})
-    .eq("id",id);
-
-  if(error){
-    alert(error.message);
-    return;
-  }
-
+  const {error}=await db.from("productos").update({is_published:value}).eq("id",id);
+  if(error){alert(error.message);return;}
   await loadAdminProducts();
   await loadProducts();
 };
 
 window.deleteProduct=async function(id){
   if(!isAdmin || !confirm("¿Seguro que quieres eliminar este producto?"))return;
-
-  const {error}=await db.from("productos")
-    .delete()
-    .eq("id",id);
-
-  if(error){
-    alert(error.message);
-    return;
-  }
-
+  const {error}=await db.from("productos").delete().eq("id",id);
+  if(error){alert(error.message);return;}
   await loadAdminProducts();
   await loadProducts();
 };
 
-// Recuperar la sesión si el administrador ya había iniciado sesión.
+// Recuperar la sesión anterior sin bloquear la carga pública.
 async function restoreSession(){
-  const {data,error}=await db.auth.getSession();
+  try{
+    const {data,error}=await db.auth.getSession();
+    if(error) throw error;
 
-  if(error){
-    console.error("Error recuperando sesión:",error);
-    return;
-  }
+    if(!data.session)return;
 
-  if(data.session){
     currentUser=data.session.user;
 
     const {data:profile,error:profileError}=await db.from("profiles")
-      .select("role")
-      .eq("id",currentUser.id)
-      .maybeSingle();
+      .select("role").eq("id",currentUser.id).maybeSingle();
 
-    if(!profileError && profile?.role==="admin"){
-      isAdmin=true;
-      $("adminPanel").style.display="block";
-      $("adminStatus").textContent="Sesión de administrador recuperada.";
-      await loadAdminProducts();
-    }else{
+    if(profileError || !profile || profile.role!=="admin"){
       currentUser=null;
-      isAdmin=false;
+      return;
     }
+
+    isAdmin=true;
+    $("adminPanel").style.display="block";
+    $("adminStatus").textContent="Sesión de administrador recuperada.";
+    await loadAdminProducts();
+  }catch(error){
+    console.error("Error recuperando sesión:",error);
   }
 }
 
@@ -526,6 +460,7 @@ db.auth.onAuthStateChange((event,session)=>{
   }
 });
 
+// La colección pública se carga sin esperar al administrador.
 loadProducts();
 restoreSession();
 
