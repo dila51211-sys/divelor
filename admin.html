@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#11100e">
+  <meta name="description" content="VELOR — joyería y accesorios con carácter. Descubre nuestra colección de manillas y piezas esenciales.">
+  <title>VELOR | Administración</title>
+
+  <!-- Tipografía elegante; el sitio conserva una buena presentación si Google Fonts no está disponible. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* Esta dirección es el panel separado; el catálogo se abre desde index.html. */
+    #siteHeader, #storefront, .announcement, body > footer { display: none !important; }
+    #adminPage { display: block !important; }
+    :root {
+      --ink: #171613;
+      --ink-soft: #292720;
+      --gold: #b99a5b;
+      --gold-light: #d7c18e;
+      --cream: #f5f1e8;
+      --paper: #fffdf8;
+      --muted: #77736b;
+      --line: rgba(30, 27, 21, .13);
+      --danger: #a83f36;
+      --success: #386b4d;
+      --shadow: 0 18px 50px rgba(0,0,0,.09);
+      --serif: "Playfair Display", Georgia, serif;
+      --sans: "DM Sans", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+    button, input, textarea { font: inherit; }
+    button { cursor: pointer; }
+    a { color: inherit; text-decoration: none; }
+    .announcement {
+      padding: 9px 18px;
+      color: #e8dfca;
+      background: var(--ink);
+      text-align: center;
+      font-size: 10px;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 19px clamp(20px, 6vw, 92px);
+      background: rgba(255,253,248,.94);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(14px);
+    }
+    .wordmark {
+      font-family: var(--serif);
+      font-size: 30px;
+      letter-spacing: .22em;
+      font-weight: 500;
+    }
+    .nav-links { display: flex; align-items: center; gap: 30px; }
+    .nav-links a, .nav-links button {
+      border: 0;
+      background: transparent;
+      color: var(--ink);
+      font-size: 11px;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+    .nav-links a:hover, .nav-links button:hover { color: #9b7a3f; }
+    .hero {
+      position: relative;
+      min-height: min(690px, 78vh);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      color: white;
+      text-align: center;
+      background:
+        linear-gradient(90deg, rgba(12,12,11,.70), rgba(12,12,11,.25), rgba(12,12,11,.66)),
+        linear-gradient(0deg, rgba(0,0,0,.32), transparent 55%),
+        url("https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=2200&q=85") center 48%/cover;
+    }
+    .hero-content { max-width: 760px; padding: 80px 24px; animation: rise .9s ease both; }
+    .eyebrow {
+      margin: 0 0 18px;
+      color: var(--gold-light);
+      font-size: 10px;
+      letter-spacing: .32em;
+      text-transform: uppercase;
+    }
+    .hero h1 {
+      margin: 0;
+      font: 400 clamp(54px, 10vw, 112px)/1.02 var(--serif);
+      letter-spacing: .12em;
+    }
+    .hero-copy {
+      max-width: 490px;
+      margin: 24px auto 34px;
+      color: rgba(255,255,255,.83);
+      font-size: 14px;
+      line-height: 1.9;
+      letter-spacing: .04em;
+    }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0 25px;
+      border: 1px solid var(--gold);
+      color: var(--ink);
+      background: var(--gold);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      transition: background .25s, color .25s, transform .25s, border-color .25s;
+    }
+    .button:hover { color: white; background: transparent; transform: translateY(-2px); }
+    .button.dark { color: white; background: var(--ink); border-color: var(--ink); }
+    .button.dark:hover { color: var(--ink); background: transparent; }
+    .button.outline { color: var(--ink); background: transparent; }
+    .button.outline:hover { color: white; background: var(--ink); border-color: var(--ink); }
+    .button.small { min-height: 38px; padding: 0 15px; font-size: 9px; }
+    .section { padding: 100px clamp(20px, 7vw, 110px); }
+    .section-heading { margin: 0 auto 45px; text-align: center; }
+    .section-heading .eyebrow { color: #9b7a3f; }
+    .section-heading h2 {
+      margin: 0;
+      font: 400 clamp(34px, 5vw, 52px)/1.15 var(--serif);
+    }
+    .section-heading p {
+      max-width: 510px;
+      margin: 15px auto 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.8;
+    }
+    .catalog-status {
+      max-width: 700px;
+      margin: 0 auto 28px;
+      padding: 13px 16px;
+      border: 1px solid var(--line);
+      color: var(--muted);
+      background: #faf8f2;
+      font-size: 12px;
+      line-height: 1.6;
+      text-align: center;
+    }
+    .catalog-status.error { color: #842f28; border-color: #e5c2bd; background: #fff5f3; }
+    .catalog-status[hidden] { display: none; }
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 38px 24px;
+    }
+    .product-card { min-width: 0; animation: rise .55s ease both; }
+    .product-image-wrap {
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 4 / 4.7;
+      background: #eae5dc;
+    }
+    .product-image {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      transition: transform .65s cubic-bezier(.2,.7,.2,1);
+    }
+    .product-card:hover .product-image { transform: scale(1.045); }
+    .stock-pill {
+      position: absolute;
+      top: 13px;
+      left: 13px;
+      padding: 7px 10px;
+      color: var(--ink);
+      background: rgba(255,253,248,.92);
+      font-size: 9px;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+    .stock-pill.out { color: white; background: rgba(23,22,19,.82); }
+    .product-info { padding: 17px 2px 0; }
+    .product-name { margin: 0 0 7px; font: 500 22px var(--serif); }
+    .product-description {
+      min-height: 40px;
+      margin: 0 0 13px;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.7;
+    }
+    .product-bottom { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .product-price { color: #8a6b36; font-size: 13px; font-weight: 700; letter-spacing: .04em; }
+    .product-stock { color: var(--muted); font-size: 10px; }
+    .empty-state {
+      grid-column: 1 / -1;
+      padding: 60px 20px;
+      border: 1px solid var(--line);
+      text-align: center;
+    }
+    .empty-state h3 { margin: 0 0 10px; font: 400 28px var(--serif); }
+    .empty-state p { margin: 0; color: var(--muted); font-size: 13px; }
+    .brand-note {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 420px;
+      background: var(--cream);
+    }
+    .brand-note-image {
+      min-height: 360px;
+      background: url("https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=1300&q=85") center/cover;
+    }
+    .brand-note-copy { display: flex; flex-direction: column; justify-content: center; padding: 65px clamp(30px, 7vw, 100px); }
+    .brand-note-copy .eyebrow { color: #9b7a3f; }
+    .brand-note-copy h2 { margin: 0 0 18px; font: 400 clamp(32px, 4vw, 48px)/1.2 var(--serif); }
+    .brand-note-copy p { max-width: 450px; margin: 0; color: #6d685f; font-size: 13px; line-height: 2; }
+    .contact-section { padding: 90px 20px; color: #f7f2e8; background: var(--ink); text-align: center; }
+    .contact-section .eyebrow { color: var(--gold-light); }
+    .contact-section h2 { margin: 0 0 14px; font: 400 clamp(34px, 5vw, 52px) var(--serif); }
+    .contact-section p { margin: 0 auto 26px; color: #c1bcb1; font-size: 13px; line-height: 1.8; }
+    .contact-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
+    .contact-section .button.outline { color: white; border-color: #82734f; }
+    .contact-section .button.outline:hover { color: var(--ink); background: var(--gold-light); }
+    .copy-feedback { min-height: 18px; margin-top: 13px !important; color: var(--gold-light) !important; font-size: 11px !important; }
+    footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 23px clamp(20px, 6vw, 92px);
+      color: #aaa59a;
+      background: #100f0d;
+      font-size: 10px;
+      letter-spacing: .08em;
+    }
+
+    /* Panel administrativo */
+    .admin-page { min-height: 100vh; padding: 36px clamp(16px, 5vw, 70px) 70px; background: #f4f1e9; }
+    .admin-top { display: flex; align-items: center; justify-content: space-between; gap: 15px; margin-bottom: 28px; }
+    .admin-top h1 { margin: 0; font: 400 34px var(--serif); }
+    .admin-top p { margin: 5px 0 0; color: var(--muted); font-size: 12px; }
+    .admin-card { max-width: 1100px; margin: 0 auto; padding: clamp(20px, 4vw, 38px); background: white; box-shadow: var(--shadow); }
+    .admin-login { max-width: 450px; margin: 50px auto; }
+    .admin-login h2, .admin-form h2 { margin: 0 0 22px; font: 400 28px var(--serif); }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .field { display: flex; flex-direction: column; gap: 7px; margin-bottom: 15px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { color: #514d45; font-size: 10px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+    .field input, .field textarea {
+      width: 100%;
+      padding: 12px 13px;
+      border: 1px solid #dcd7cc;
+      border-radius: 0;
+      outline: none;
+      color: var(--ink);
+      background: #fffefa;
+      font-size: 13px;
+    }
+    .field input:focus, .field textarea:focus { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(185,154,91,.12); }
+    .field textarea { min-height: 95px; resize: vertical; }
+    .field input[type="checkbox"] { width: auto; accent-color: var(--ink); }
+    .check-line { display: flex; align-items: center; gap: 9px; color: #514d45; font-size: 12px; }
+    .admin-message { margin: 14px 0; padding: 12px 14px; color: #5d584e; background: #f6f3ec; font-size: 12px; line-height: 1.6; overflow-wrap: anywhere; }
+    .admin-message.error { color: #842f28; background: #fff0ed; }
+    .admin-message.success { color: #28583b; background: #edf7ef; }
+    .admin-products { margin-top: 35px; }
+    .admin-products h2 { font: 400 26px var(--serif); }
+    .admin-list { display: grid; gap: 10px; }
+    .admin-item { display: grid; grid-template-columns: 66px minmax(0,1fr) auto; align-items: center; gap: 14px; padding: 10px; border: 1px solid var(--line); }
+    .admin-item img { width: 66px; height: 72px; object-fit: cover; background: var(--cream); }
+    .admin-item strong { display: block; margin-bottom: 5px; font: 500 17px var(--serif); }
+    .admin-item small { color: var(--muted); font-size: 10px; }
+    .admin-item-actions { display: flex; flex-wrap: wrap; gap: 7px; justify-content: flex-end; }
+    .admin-item-actions button { padding: 8px 10px; border: 1px solid var(--line); color: var(--ink); background: white; font-size: 9px; letter-spacing: .06em; text-transform: uppercase; }
+    .admin-item-actions button:hover { border-color: var(--gold); }
+    .hidden { display: none !important; }
+    .loading-dot { display: inline-block; width: 7px; height: 7px; margin-right: 8px; border-radius: 50%; background: var(--gold); animation: pulse 1s infinite alternate; }
+    @keyframes rise { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes pulse { to { opacity: .25; } }
+
+    @media (max-width: 800px) {
+      .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 15px; }
+      .brand-note { grid-template-columns: 1fr; }
+      .brand-note-image { min-height: 300px; }
+      .brand-note-copy { padding: 50px 28px; }
+    }
+    @media (max-width: 560px) {
+      .announcement { font-size: 8px; }
+      .site-header { padding: 14px 18px; }
+      .wordmark { font-size: 24px; }
+      .nav-links { gap: 14px; }
+      .nav-links a, .nav-links button { font-size: 9px; letter-spacing: .07em; }
+      .hero { min-height: 610px; }
+      .section { padding: 72px 18px; }
+      .product-grid { grid-template-columns: 1fr 1fr; gap: 25px 12px; }
+      .product-image-wrap { aspect-ratio: 4 / 4.9; }
+      .product-name { font-size: 18px; }
+      .product-description { min-height: 52px; font-size: 10px; }
+      .product-bottom { align-items: flex-start; flex-direction: column; gap: 5px; }
+      footer { flex-direction: column; text-align: center; }
+      .form-grid { grid-template-columns: 1fr; gap: 0; }
+      .field.full { grid-column: auto; }
+      .admin-top { align-items: flex-start; flex-direction: column; }
+      .admin-item { grid-template-columns: 52px minmax(0,1fr); }
+      .admin-item img { width: 52px; height: 60px; }
+      .admin-item-actions { grid-column: 1 / -1; justify-content: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <div class="announcement">Piezas para acompañarte todos los días · VELOR</div>
+
+  <header class="site-header" id="siteHeader">
+    <a class="wordmark" href="#" aria-label="VELOR, inicio">VELOR</a>
+    <nav class="nav-links" aria-label="Navegación principal">
+      <a href="#coleccion">Colección</a>
+      <a href="#contacto">Contacto</a>
+      <button type="button" id="adminNavButton">Admin</button>
+    </nav>
+  </header>
+
+  <main id="storefront">
+    <section class="hero">
+      <div class="hero-content">
+        <p class="eyebrow">Detalles que hablan por ti</p>
+        <h1>VELOR</h1>
+        <p class="hero-copy">Joyería y accesorios con carácter. Piezas seleccionadas para expresar tu estilo con elegancia, autenticidad y sencillez.</p>
+        <a class="button" href="#coleccion">Descubrir colección</a>
+      </div>
+    </section>
+
+    <section class="section" id="coleccion">
+      <div class="section-heading">
+        <p class="eyebrow">Selección VELOR</p>
+        <h2>Nuestra colección</h2>
+        <p>Encuentra esa pieza especial que completa tu estilo. Explora nuestras manillas, joyería y accesorios.</p>
+      </div>
+      <div id="catalogStatus" class="catalog-status" role="status" aria-live="polite">
+        <span class="loading-dot"></span> Cargando colección…
+      </div>
+      <div class="product-grid" id="productGrid" aria-live="polite"></div>
+    </section>
+
+    <section class="brand-note">
+      <div class="brand-note-image" role="img" aria-label="Detalle de joyería dorada"></div>
+      <div class="brand-note-copy">
+        <p class="eyebrow">La esencia VELOR</p>
+        <h2>Menos, pero con intención.</h2>
+        <p>Creemos en los detalles que hacen la diferencia. Diseños versátiles, una estética atemporal y accesorios que se convierten en parte de tu historia.</p>
+      </div>
+    </section>
+
+    <section class="contact-section" id="contacto">
+      <p class="eyebrow">Hablemos</p>
+      <h2>Tu próxima pieza te espera.</h2>
+      <p>¿Tienes alguna pregunta sobre un producto o disponibilidad?<br>Estamos aquí para ayudarte.<br><strong style="color:#d7c18e">+57 302 349 5009</strong></p>
+      <div class="contact-actions">
+        <button class="button" id="copyWhatsappButton" type="button">Copiar número de WhatsApp</button>
+      </div>
+      <p class="copy-feedback" id="copyFeedback" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <section class="admin-page hidden" id="adminPage">
+    <div class="admin-top">
+      <div>
+        <a class="wordmark" href="#" id="adminLogo">VELOR</a>
+        <h1>Administración</h1>
+        <p>Gestiona el catálogo de tu tienda.</p>
+      </div>
+      <div>
+        <button class="button outline small" id="backToStoreButton" type="button">Ir a la tienda pública</button>
+        <button class="button dark small hidden" id="logoutButton" type="button">Cerrar sesión</button>
+      </div>
+    </div>
+
+    <div class="admin-card admin-login" id="loginPanel">
+      <h2>Acceso administrador</h2>
+      <p style="color:var(--muted);font-size:12px;line-height:1.7">Inicia sesión con la cuenta autorizada de VELOR.</p>
+      <form id="loginForm">
+        <div class="field">
+          <label for="loginEmail">Correo electrónico</label>
+          <input id="loginEmail" type="email" autocomplete="username" required>
+        </div>
+        <div class="field">
+          <label for="loginPassword">Contraseña</label>
+          <input id="loginPassword" type="password" autocomplete="current-password" required>
+        </div>
+        <button class="button dark" type="submit" id="loginSubmit">Iniciar sesión</button>
+      </form>
+      <div id="loginMessage" class="admin-message hidden" role="alert"></div>
+    </div>
+
+    <div class="admin-card hidden" id="dashboardPanel">
+      <div class="admin-form">
+        <h2 id="formTitle">Agregar producto</h2>
+        <form id="productForm">
+          <input id="productId" type="hidden">
+          <div class="form-grid">
+            <div class="field">
+              <label for="productName">Nombre</label>
+              <input id="productName" type="text" maxlength="150" required>
+            </div>
+            <div class="field">
+              <label for="productSku">SKU (opcional)</label>
+              <input id="productSku" type="text" maxlength="80">
+            </div>
+            <div class="field">
+              <label for="productPrice">Precio (COP)</label>
+              <input id="productPrice" type="number" min="0" step="1" required>
+            </div>
+            <div class="field">
+              <label for="productStock">Unidades disponibles</label>
+              <input id="productStock" type="number" min="0" step="1" required>
+            </div>
+            <div class="field full">
+              <label for="productDescription">Descripción</label>
+              <textarea id="productDescription" maxlength="2000"></textarea>
+            </div>
+            <div class="field full">
+              <label for="productImage">Fotografía del producto</label>
+              <input id="productImage" type="file" accept="image/*">
+              <small id="currentImageText" style="color:var(--muted)">Puedes seleccionar una imagen desde tu dispositivo.</small>
+            </div>
+            <div class="field full">
+              <label class="check-line"><input id="productPublished" type="checkbox" checked> Publicar producto en el catálogo</label>
+            </div>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <button class="button dark" type="submit" id="saveProductButton">Guardar producto</button>
+            <button class="button outline" type="button" id="cancelEditButton">Limpiar formulario</button>
+          </div>
+        </form>
+        <div id="adminMessage" class="admin-message hidden" role="status" aria-live="polite"></div>
+      </div>
+
+      <div class="admin-products">
+        <h2>Todos los productos</h2>
+        <p style="margin-top:-12px;color:var(--muted);font-size:11px">Incluye productos publicados y no publicados.</p>
+        <div id="adminListMessage" class="admin-message">Cargando productos…</div>
+        <div class="admin-list" id="adminProductList"></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>© <span id="year"></span> VELOR. Todos los derechos reservados.</span>
+    <span>JOYERÍA · MANILLAS · ACCESORIOS</span>
+  </footer>
+
+  <!-- SDK oficial de Supabase v2. Se crea un único cliente dentro del módulo de la aplicación. -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    (() => {
+      "use strict";
+
+      // Configuración pública del proyecto. La publishable key está diseñada para uso en navegador.
+      const URL_SUPABASE = "https://mrgkxqcfgifqzjsipadq.supabase.co";
+      const CLAVE_PUBLICA = "sb_publishable_nGu6ZfkqVGTU7UnNvMPApw_cZ1rywzN";
+      const WHATSAPP_NUMBER = "+57 302 349 5009";
+      const STORAGE_BUCKET = "productos";
+
+      // Inicialización única: no se declara ni se crea otro cliente Supabase en el resto del archivo.
+      const supabaseClient = window.supabase.createClient(URL_SUPABASE, CLAVE_PUBLICA);
+
+      const $ = (id) => document.getElementById(id);
+      const money = new Intl.NumberFormat("es-CO", {
+        style: "currency", currency: "COP", maximumFractionDigits: 0
+      });
+
+      let adminProducts = [];
+      let currentUser = null;
+      let currentImageUrl = "";
+
+      function showStatus(element, message, isError = false) {
+        element.textContent = message;
+        element.hidden = false;
+        element.classList.toggle("error", isError);
+      }
+
+      function hideStatus(element) {
+        element.hidden = true;
+        element.textContent = "";
+        element.classList.remove("error");
+      }
+
+      function safeText(value) {
+        return value == null ? "" : String(value);
+      }
+
+      function setCatalogLoading() {
+        const status = $("catalogStatus");
+        status.classList.remove("error");
+        status.hidden = false;
+        status.innerHTML = '<span class="loading-dot"></span> Cargando colección…';
+      }
+
+      function setCatalogError(error) {
+        const status = $("catalogStatus");
+        status.textContent = "No fue posible cargar los productos. Error de Supabase: " +
+          (error && error.message ? error.message : safeText(error) || "Error desconocido.");
+        status.classList.add("error");
+        status.hidden = false;
+      }
+
+      function renderCatalog(products) {
+        const grid = $("productGrid");
+        grid.replaceChildren();
+
+        if (!products || products.length === 0) {
+          $("catalogStatus").hidden = true;
+          const empty = document.createElement("div");
+          empty.className = "empty-state";
+          const title = document.createElement("h3");
+          title.textContent = "Una nueva colección está por llegar";
+          const copy = document.createElement("p");
+          copy.textContent = "Próximamente encontrarás aquí nuestras piezas VELOR.";
+          empty.append(title, copy);
+          grid.appendChild(empty);
+          return;
+        }
+
+        $("catalogStatus").hidden = true;
+        products.forEach((product) => {
+          const card = document.createElement("article");
+          card.className = "product-card";
+
+          const imageWrap = document.createElement("div");
+          imageWrap.className = "product-image-wrap";
+          const image = document.createElement("img");
+          image.className = "product-image";
+          image.loading = "lazy";
+          image.alt = "Fotografía de " + safeText(product.nombre);
+          image.src = product.image_url || "";
+          image.addEventListener("error", () => {
+            image.removeAttribute("src");
+            image.alt = "Imagen no disponible para " + safeText(product.nombre);
+            image.style.background = "#e5dfd3";
+          });
+          imageWrap.appendChild(image);
+
+          const stock = document.createElement("span");
+          stock.className = "stock-pill" + (Number(product.stock) <= 0 ? " out" : "");
+          stock.textContent = Number(product.stock) > 0 ? "Disponible" : "Agotado";
+          imageWrap.appendChild(stock);
+
+          const info = document.createElement("div");
+          info.className = "product-info";
+          const name = document.createElement("h3");
+          name.className = "product-name";
+          name.textContent = safeText(product.nombre);
+          const description = document.createElement("p");
+          description.className = "product-description";
+          description.textContent = safeText(product.descripcion) || "Una pieza especial de VELOR.";
+          const bottom = document.createElement("div");
+          bottom.className = "product-bottom";
+          const price = document.createElement("span");
+          price.className = "product-price";
+          price.textContent = money.format(Number(product.precio) || 0);
+          const quantity = document.createElement("span");
+          quantity.className = "product-stock";
+          quantity.textContent = Number(product.stock) > 0
+            ? Number(product.stock) + (Number(product.stock) === 1 ? " unidad disponible" : " unidades disponibles")
+            : "Sin existencias";
+          bottom.append(price, quantity);
+          info.append(name, description, bottom);
+          card.append(imageWrap, info);
+          grid.appendChild(card);
+        });
+      }
+
+      async function loadPublicCatalog() {
+        setCatalogLoading();
+        $("productGrid").replaceChildren();
+
+        // Límite de espera para evitar que el catálogo permanezca cargando indefinidamente.
+        let timeoutId;
+        try {
+          const request = supabaseClient
+            .from("productos")
+            .select("id,nombre,descripcion,precio,stock,image_url,sku,is_published,created_at,updated_at")
+            .eq("is_published", true)
+            .order("created_at", { ascending: false });
+
+          const timeout = new Promise((_, reject) => {
+            timeoutId = window.setTimeout(() => reject(new Error(
+              "La consulta tardó demasiado. Verifica tu conexión y las políticas RLS de lectura pública."
+            )), 15000);
+          });
+
+          const result = await Promise.race([request, timeout]);
+          window.clearTimeout(timeoutId);
+          if (result.error) throw result.error;
+          renderCatalog(result.data || []);
+        } catch (error) {
+          window.clearTimeout(timeoutId);
+          setCatalogError(error);
+        }
+      }
+
+      function openAdmin() {
+        $("storefront").classList.add("hidden");
+        $("siteHeader").classList.add("hidden");
+        $("adminPage").classList.remove("hidden");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        checkExistingSession();
+      }
+
+      function openStore() {
+        $("adminPage").classList.add("hidden");
+        $("storefront").classList.remove("hidden");
+        $("siteHeader").classList.remove("hidden");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function showLogin() {
+        $("loginPanel").classList.remove("hidden");
+        $("dashboardPanel").classList.add("hidden");
+        $("logoutButton").classList.add("hidden");
+      }
+
+      function showDashboard() {
+        $("loginPanel").classList.add("hidden");
+        $("dashboardPanel").classList.remove("hidden");
+        $("logoutButton").classList.remove("hidden");
+      }
+
+      function loginError(message) {
+        showStatus($("loginMessage"), message, true);
+      }
+
+      // La tabla profiles debe permitir al usuario autenticado leer su propio registro.
+      async function verifyAdmin(user) {
+        if (!user || !user.id) return false;
+        const { data, error } = await supabaseClient
+          .from("profiles")
+          .select("role")
+          .eq("id", user.id)
+          .maybeSingle();
+
+        if (error) {
+          throw new Error("No se pudo verificar el rol en profiles: " + error.message);
+        }
+        return Boolean(data && data.role === "admin");
+      }
+
+      async function checkExistingSession() {
+        showLogin();
+        hideStatus($("loginMessage"));
+        try {
+          const { data, error } = await supabaseClient.auth.getSession();
+          if (error) throw error;
+          const session = data.session;
+          if (!session) return;
+
+          const allowed = await verifyAdmin(session.user);
+          if (!allowed) {
+            await supabaseClient.auth.signOut();
+            loginError("Esta cuenta no tiene el rol admin. Acceso denegado.");
+            return;
+          }
+          currentUser = session.user;
+          showDashboard();
+          await loadAdminProducts();
+        } catch (error) {
+          loginError(error.message || "No fue posible comprobar la sesión.");
+        }
+      }
+
+      async function handleLogin(event) {
+        event.preventDefault();
+        const button = $("loginSubmit");
+        button.disabled = true;
+        button.textContent = "Verificando…";
+        hideStatus($("loginMessage"));
+        try {
+          const email = $("loginEmail").value.trim();
+          const password = $("loginPassword").value;
+          const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
+          if (error) throw error;
+
+          const allowed = await verifyAdmin(data.user);
+          if (!allowed) {
+            await supabaseClient.auth.signOut();
+            throw new Error("Tu usuario inició sesión, pero no tiene el rol admin en profiles.");
+          }
+
+          currentUser = data.user;
+          showDashboard();
+          await loadAdminProducts();
+        } catch (error) {
+          loginError(error.message || "No fue posible iniciar sesión.");
+        } finally {
+          button.disabled = false;
+          button.textContent = "Iniciar sesión";
+        }
+      }
+
+      async function logout() {
+        const { error } = await supabaseClient.auth.signOut();
+        currentUser = null;
+        resetProductForm();
+        showLogin();
+        if (error) loginError("La sesión se cerró localmente, pero Supabase informó: " + error.message);
+      }
+
+      async function loadAdminProducts() {
+        showStatus($("adminListMessage"), "Cargando productos…");
+        $("adminProductList").replaceChildren();
+        try {
+          const { data, error } = await supabaseClient
+            .from("productos")
+            .select("id,nombre,descripcion,precio,stock,image_url,sku,is_published,created_at,updated_at")
+            .order("created_at", { ascending: false });
+          if (error) {
+            throw new Error(
+              "No se pudieron consultar todos los productos. " + error.message +
+              " Comprueba que exista una política SELECT para administradores en public.productos."
+            );
+          }
+          adminProducts = data || [];
+          renderAdminProducts();
+        } catch (error) {
+          showStatus($("adminListMessage"), error.message || "Error al cargar productos.", true);
+        }
+      }
+
+      function renderAdminProducts() {
+        const list = $("adminProductList");
+        list.replaceChildren();
+        $("adminListMessage").hidden = true;
+
+        if (!adminProducts.length) {
+          showStatus($("adminListMessage"), "Todavía no hay productos para administrar.");
+          return;
+        }
+
+        adminProducts.forEach((product) => {
+          const item = document.createElement("div");
+          item.className = "admin-item";
+          const image = document.createElement("img");
+          image.alt = "";
+          if (product.image_url) image.src = product.image_url;
+          image.onerror = () => image.removeAttribute("src");
+
+          const details = document.createElement("div");
+          const name = document.createElement("strong");
+          name.textContent = safeText(product.nombre);
+          const meta = document.createElement("small");
+          meta.textContent = money.format(Number(product.precio) || 0) + " · Stock: " +
+            Number(product.stock) + " · " + (product.is_published ? "Publicado" : "No publicado");
+          details.append(name, meta);
+
+          const actions = document.createElement("div");
+          actions.className = "admin-item-actions";
+          const edit = document.createElement("button");
+          edit.type = "button";
+          edit.textContent = "Editar";
+          edit.addEventListener("click", () => editProduct(product.id));
+          const toggle = document.createElement("button");
+          toggle.type = "button";
+          toggle.textContent = product.is_published ? "Despublicar" : "Publicar";
+          toggle.addEventListener("click", () => togglePublished(product));
+          const remove = document.createElement("button");
+          remove.type = "button";
+          remove.textContent = "Eliminar";
+          remove.addEventListener("click", () => deleteProduct(product));
+          actions.append(edit, toggle, remove);
+          item.append(image, details, actions);
+          list.appendChild(item);
+        });
+      }
+
+      function resetProductForm() {
+        $("productForm").reset();
+        $("productId").value = "";
+        $("productPublished").checked = true;
+        $("formTitle").textContent = "Agregar producto";
+        $("saveProductButton").textContent = "Guardar producto";
+        $("currentImageText").textContent = "Puedes seleccionar una imagen desde tu dispositivo.";
+        $("productImage").value = "";
+        currentImageUrl = "";
+        hideStatus($("adminMessage"));
+      }
+
+      function editProduct(id) {
+        const product = adminProducts.find((item) => item.id === id);
+        if (!product) return;
+        $("productId").value = product.id;
+        $("productName").value = product.nombre || "";
+        $("productSku").value = product.sku || "";
+        $("productPrice").value = product.precio ?? 0;
+        $("productStock").value = product.stock ?? 0;
+        $("productDescription").value = product.descripcion || "";
+        $("productPublished").checked = Boolean(product.is_published);
+        $("productImage").value = "";
+        currentImageUrl = product.image_url || "";
+        $("currentImageText").textContent = currentImageUrl
+          ? "La imagen actual se conserva si no seleccionas otra."
+          : "Este producto todavía no tiene imagen.";
+        $("formTitle").textContent = "Editar producto";
+        $("saveProductButton").textContent = "Guardar cambios";
+        hideStatus($("adminMessage"));
+        $("productForm").scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+
+      async function uploadProductImage(file) {
+        if (!file) return currentImageUrl;
+        if (!file.type.startsWith("image/")) {
+          throw new Error("El archivo seleccionado no parece ser una imagen.");
+        }
+        const maxBytes = 8 * 1024 * 1024;
+        if (file.size > maxBytes) throw new Error("La imagen supera el límite recomendado de 8 MB.");
+
+        const extension = (file.name.split(".").pop() || "jpg").toLowerCase().replace(/[^a-z0-9]/g, "");
+        const path = "catalogo/" + Date.now() + "-" + crypto.randomUUID() + "." + extension;
+        const { data, error } = await supabaseClient.storage
+          .from(STORAGE_BUCKET)
+          .upload(path, file, { cacheControl: "3600", upsert: false, contentType: file.type });
+        if (error) throw new Error("No se pudo subir la imagen al bucket productos: " + error.message);
+
+        const { data: publicData } = supabaseClient.storage.from(STORAGE_BUCKET).getPublicUrl(data.path);
+        if (!publicData || !publicData.publicUrl) {
+          throw new Error("Supabase no devolvió una URL pública para la imagen.");
+        }
+        return publicData.publicUrl;
+      }
+
+      async function saveProduct(event) {
+        event.preventDefault();
+        const button = $("saveProductButton");
+        button.disabled = true;
+        button.textContent = "Guardando…";
+        hideStatus($("adminMessage"));
+
+        try {
+          const name = $("productName").value.trim();
+          const price = Number($("productPrice").value);
+          const stock = Number($("productStock").value);
+          if (!name) throw new Error("Escribe el nombre del producto.");
+          if (!Number.isFinite(price) || price < 0) throw new Error("El precio debe ser un número válido igual o mayor que cero.");
+          if (!Number.isInteger(stock) || stock < 0) throw new Error("Las existencias deben ser un entero igual o mayor que cero.");
+
+          const file = $("productImage").files[0];
+          const imageUrl = await uploadProductImage(file);
+          const payload = {
+            nombre: name,
+            descripcion: $("productDescription").value.trim(),
+            precio: price,
+            stock: stock,
+            image_url: imageUrl || null,
+            sku: $("productSku").value.trim() || null,
+            is_published: $("productPublished").checked,
+            updated_at: new Date().toISOString()
+          };
+
+          const id = $("productId").value;
+          let result;
+          if (id) {
+            result = await supabaseClient.from("productos").update(payload).eq("id", id).select().single();
+          } else {
+            result = await supabaseClient.from("productos").insert(payload).select().single();
+          }
+          if (result.error) throw result.error;
+
+          showStatus($("adminMessage"), id ? "Producto actualizado correctamente." : "Producto agregado correctamente.");
+          resetProductForm();
+          await loadAdminProducts();
+          await loadPublicCatalog();
+        } catch (error) {
+          showStatus($("adminMessage"), error.message || "No fue posible guardar el producto.", true);
+        } finally {
+          button.disabled = false;
+          button.textContent = $("productId").value ? "Guardar cambios" : "Guardar producto";
+        }
+      }
+
+      async function togglePublished(product) {
+        const nextValue = !product.is_published;
+        try {
+          const { error } = await supabaseClient.from("productos")
+            .update({ is_published: nextValue, updated_at: new Date().toISOString() })
+            .eq("id", product.id);
+          if (error) throw error;
+          await loadAdminProducts();
+          await loadPublicCatalog();
+        } catch (error) {
+          showStatus($("adminListMessage"), "No se pudo cambiar la publicación: " + error.message, true);
+        }
+      }
+
+      async function deleteProduct(product) {
+        if (!window.confirm('¿Eliminar "' + product.nombre + '"? Esta acción no se puede deshacer.')) return;
+        try {
+          const { error } = await supabaseClient.from("productos").delete().eq("id", product.id);
+          if (error) throw error;
+          if ($("productId").value === product.id) resetProductForm();
+          await loadAdminProducts();
+          await loadPublicCatalog();
+        } catch (error) {
+          showStatus($("adminListMessage"), "No se pudo eliminar el producto: " + error.message, true);
+        }
+      }
+
+      async function copyWhatsapp() {
+        const feedback = $("copyFeedback");
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(WHATSAPP_NUMBER);
+          } else {
+            const helper = document.createElement("textarea");
+            helper.value = WHATSAPP_NUMBER;
+            helper.style.position = "fixed";
+            helper.style.opacity = "0";
+            document.body.appendChild(helper);
+            helper.focus();
+            helper.select();
+            const copied = document.execCommand("copy");
+            helper.remove();
+            if (!copied) throw new Error("El navegador no permitió copiar el número.");
+          }
+          feedback.textContent = "Número copiado: " + WHATSAPP_NUMBER;
+        } catch (error) {
+          feedback.textContent = "No se pudo copiar automáticamente. Número: " + WHATSAPP_NUMBER;
+        }
+      }
+
+      // Eventos de interfaz.
+      $("adminNavButton").addEventListener("click", openAdmin);
+      $("backToStoreButton").addEventListener("click", () => { window.location.href = "./index.html"; });
+      $("adminLogo").addEventListener("click", (event) => { event.preventDefault(); window.location.href = "./index.html"; });
+      $("loginForm").addEventListener("submit", handleLogin);
+      $("logoutButton").addEventListener("click", logout);
+      $("productForm").addEventListener("submit", saveProduct);
+      $("cancelEditButton").addEventListener("click", resetProductForm);
+      $("copyWhatsappButton").addEventListener("click", copyWhatsapp);
+      $("year").textContent = new Date().getFullYear();
+
+      // Si la sesión cambia en otra pestaña, el panel vuelve a verificar permisos.
+      supabaseClient.auth.onAuthStateChange((_event, session) => {
+        if (!session) {
+          currentUser = null;
+          if (!$("adminPage").classList.contains("hidden")) showLogin();
+        }
+      });
+
+      // Al abrir admin.html, comprobar la sesión y mostrar el acceso o el panel autorizado.
+      checkExistingSession();
+      // Se conserva el cargador original para mantener intacta la lógica compartida.
+      loadPublicCatalog();
+    })();
+  </script>
+</body>
+</html>
