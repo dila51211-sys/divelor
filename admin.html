@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#11100e">
   <meta name="description" content="VELOR — joyería y accesorios con carácter. Descubre nuestra colección de manillas y piezas esenciales.">
-  <title>VELOR | Administración</title>
+  <title>VELOR | Joyería y accesorios</title>
 
   <!-- Tipografía elegante; el sitio conserva una buena presentación si Google Fonts no está disponible. -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,9 +13,6 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
 
   <style>
-    /* Esta dirección es el panel separado; el catálogo se abre desde index.html. */
-    #siteHeader, #storefront, .announcement, body > footer { display: none !important; }
-    #adminPage { display: block !important; }
     :root {
       --ink: #171613;
       --ink-soft: #292720;
@@ -151,6 +148,13 @@
       font-size: 13px;
       line-height: 1.8;
     }
+    .category-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:16px; margin:0 0 30px; }
+    .category-card { position:relative; min-height:150px; padding:0; overflow:hidden; border:0; background:#eae5dc; cursor:pointer; text-align:left; }
+    .category-card img { width:100%; height:170px; display:block; object-fit:cover; transition:transform .4s; }
+    .category-card:hover img { transform:scale(1.04); }
+    .category-card span { position:absolute; inset:auto 0 0; padding:30px 12px 12px; color:white; background:linear-gradient(transparent,rgba(0,0,0,.75)); font-size:12px; letter-spacing:.12em; text-transform:uppercase; }
+    .category-filter { display:flex; align-items:center; justify-content:space-between; gap:12px; margin:0 0 22px; padding:12px 14px; background:var(--cream); font-size:12px; }
+    .category-filter button { border:0; background:transparent; text-decoration:underline; cursor:pointer; }
     .catalog-status {
       max-width: 700px;
       margin: 0 auto 28px;
@@ -184,6 +188,15 @@
       transition: transform .65s cubic-bezier(.2,.7,.2,1);
     }
     .product-card:hover .product-image { transform: scale(1.045); }
+    .gallery-arrow { position:absolute; top:50%; transform:translateY(-50%); z-index:2; width:34px; height:34px; border:0; border-radius:50%; color:#211f1b; background:rgba(255,253,248,.88); font-size:25px; line-height:1; cursor:pointer; }
+    .gallery-previous { left:10px; } .gallery-next { right:10px; }
+    .gallery-dots { position:absolute; left:0; right:0; bottom:12px; display:flex; justify-content:center; gap:7px; z-index:2; }
+    .gallery-dot { width:7px; height:7px; padding:0; border:1px solid white; border-radius:50%; background:rgba(255,255,255,.55); cursor:pointer; }
+    .gallery-dot.active { background:white; transform:scale(1.25); }
+    .product-thumbnails { display:flex; gap:7px; padding:9px 0 0; overflow-x:auto; }
+    .product-thumbnail { width:48px; height:58px; flex:0 0 auto; padding:0; border:1px solid #d8d0c4; background:#eee9e0; cursor:pointer; overflow:hidden; }
+    .product-thumbnail.active { border:2px solid var(--ink); }
+    .product-thumbnail img { width:100%; height:100%; object-fit:cover; display:block; }
     .stock-pill {
       position: absolute;
       top: 13px;
@@ -308,6 +321,8 @@
       .hero { min-height: 610px; }
       .section { padding: 72px 18px; }
       .product-grid { grid-template-columns: 1fr 1fr; gap: 25px 12px; }
+      .category-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+      .category-card img { height:135px; }
       .product-image-wrap { aspect-ratio: 4 / 4.9; }
       .product-name { font-size: 18px; }
       .product-description { min-height: 52px; font-size: 10px; }
@@ -330,7 +345,6 @@
     <nav class="nav-links" aria-label="Navegación principal">
       <a href="#coleccion">Colección</a>
       <a href="#contacto">Contacto</a>
-      <button type="button" id="adminNavButton">Admin</button>
     </nav>
   </header>
 
@@ -350,6 +364,8 @@
         <h2>Nuestra colección</h2>
         <p>Encuentra esa pieza especial que completa tu estilo. Explora nuestras manillas, joyería y accesorios.</p>
       </div>
+      <div id="categoryGrid" class="category-grid" aria-label="Categorías de productos"></div>
+      <div id="categoryFilter" class="category-filter" hidden></div>
       <div id="catalogStatus" class="catalog-status" role="status" aria-live="polite">
         <span class="loading-dot"></span> Cargando colección…
       </div>
@@ -384,7 +400,7 @@
         <p>Gestiona el catálogo de tu tienda.</p>
       </div>
       <div>
-        <button class="button outline small" id="backToStoreButton" type="button">Ir a la tienda pública</button>
+        <button class="button outline small" id="backToStoreButton" type="button">Ver tienda</button>
         <button class="button dark small hidden" id="logoutButton" type="button">Cerrar sesión</button>
       </div>
     </div>
@@ -433,9 +449,9 @@
               <textarea id="productDescription" maxlength="2000"></textarea>
             </div>
             <div class="field full">
-              <label for="productImage">Fotografía del producto</label>
-              <input id="productImage" type="file" accept="image/*">
-              <small id="currentImageText" style="color:var(--muted)">Puedes seleccionar una imagen desde tu dispositivo.</small>
+              <label for="productImage">Fotografías del producto (máximo 6)</label>
+              <input id="productImage" type="file" accept="image/jpeg,image/png,image/webp,image/gif" multiple>
+              <small id="currentImageText" style="color:var(--muted)">Puedes seleccionar hasta 6 imágenes. En el teléfono, mantén pulsadas las fotos para seleccionar varias.</small>
             </div>
             <div class="field full">
               <label class="check-line"><input id="productPublished" type="checkbox" checked> Publicar producto en el catálogo</label>
@@ -486,6 +502,9 @@
       let adminProducts = [];
       let currentUser = null;
       let currentImageUrl = "";
+      let currentImageUrls = [];
+      let publicCategories = [];
+      let activeCategoryId = "";
 
       function showStatus(element, message, isError = false) {
         element.textContent = message;
@@ -518,6 +537,47 @@
         status.hidden = false;
       }
 
+      function renderCategories(categories) {
+        publicCategories = categories || [];
+        const grid = $("categoryGrid");
+        grid.replaceChildren();
+        publicCategories.forEach((category) => {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "category-card";
+          const img = document.createElement("img");
+          img.src = category.image_url || "";
+          img.alt = category.nombre;
+          const label = document.createElement("span");
+          label.textContent = category.nombre;
+          button.append(img, label);
+          button.addEventListener("click", () => {
+            activeCategoryId = category.id;
+            const filter = $("categoryFilter");
+            filter.hidden = false;
+            filter.replaceChildren();
+            const title = document.createElement("strong");
+            title.textContent = "Categoría: " + category.nombre;
+            const all = document.createElement("button");
+            all.type = "button"; all.textContent = "Ver todas";
+            all.addEventListener("click", () => { activeCategoryId = ""; filter.hidden = true; loadPublicCatalog(); });
+            filter.append(title, all);
+            loadPublicCatalog();
+          });
+          grid.appendChild(button);
+        });
+      }
+
+      async function loadPublicCategories() {
+        try {
+          const { data, error } = await supabaseClient.from("categorias").select("id,nombre,image_url").order("orden", { ascending:true }).order("nombre", { ascending:true });
+          if (error) throw error;
+          renderCategories(data || []);
+        } catch (error) {
+          console.warn("No se pudieron cargar las categorías:", error.message);
+        }
+      }
+
       function renderCatalog(products) {
         const grid = $("productGrid");
         grid.replaceChildren();
@@ -546,13 +606,48 @@
           image.className = "product-image";
           image.loading = "lazy";
           image.alt = "Fotografía de " + safeText(product.nombre);
-          image.src = product.image_url || "";
+          const galleryUrls = Array.isArray(product.image_urls) && product.image_urls.length
+            ? product.image_urls.slice(0, 6)
+            : (product.image_url ? [product.image_url] : []);
+          image.src = galleryUrls[0] || "";
           image.addEventListener("error", () => {
             image.removeAttribute("src");
             image.alt = "Imagen no disponible para " + safeText(product.nombre);
             image.style.background = "#e5dfd3";
           });
           imageWrap.appendChild(image);
+          if (galleryUrls.length > 1) {
+            let activePhoto = 0;
+            const previous = document.createElement("button");
+            previous.type = "button";
+            previous.className = "gallery-arrow gallery-previous";
+            previous.textContent = "‹";
+            previous.setAttribute("aria-label", "Fotografía anterior");
+            const next = document.createElement("button");
+            next.type = "button";
+            next.className = "gallery-arrow gallery-next";
+            next.textContent = "›";
+            next.setAttribute("aria-label", "Fotografía siguiente");
+            const dots = document.createElement("div");
+            dots.className = "gallery-dots";
+            const dotButtons = galleryUrls.map((url, index) => {
+              const dot = document.createElement("button");
+              dot.type = "button";
+              dot.className = "gallery-dot" + (index === 0 ? " active" : "");
+              dot.setAttribute("aria-label", "Ver fotografía " + (index + 1));
+              dot.addEventListener("click", () => showPhoto(index));
+              dots.appendChild(dot);
+              return dot;
+            });
+            function showPhoto(index) {
+              activePhoto = (index + galleryUrls.length) % galleryUrls.length;
+              image.src = galleryUrls[activePhoto];
+              dotButtons.forEach((dot, i) => dot.classList.toggle("active", i === activePhoto));
+            }
+            previous.addEventListener("click", () => showPhoto(activePhoto - 1));
+            next.addEventListener("click", () => showPhoto(activePhoto + 1));
+            imageWrap.append(previous, next, dots);
+          }
 
           const stock = document.createElement("span");
           stock.className = "stock-pill" + (Number(product.stock) <= 0 ? " out" : "");
@@ -579,7 +674,8 @@
             : "Sin existencias";
           bottom.append(price, quantity);
           info.append(name, description, bottom);
-          card.append(imageWrap, info);
+          card.insertBefore(imageWrap, card.firstChild);
+          card.append(info);
           grid.appendChild(card);
         });
       }
@@ -593,9 +689,10 @@
         try {
           const request = supabaseClient
             .from("productos")
-            .select("id,nombre,descripcion,precio,stock,image_url,sku,is_published,created_at,updated_at")
+            .select("id,nombre,descripcion,precio,stock,image_url,image_urls,sku,is_published,category_id,created_at,updated_at")
             .eq("is_published", true)
             .order("created_at", { ascending: false });
+          if (activeCategoryId) request.eq("category_id", activeCategoryId);
 
           const timeout = new Promise((_, reject) => {
             timeoutId = window.setTimeout(() => reject(new Error(
@@ -725,7 +822,7 @@
         try {
           const { data, error } = await supabaseClient
             .from("productos")
-            .select("id,nombre,descripcion,precio,stock,image_url,sku,is_published,created_at,updated_at")
+            .select("id,nombre,descripcion,precio,stock,image_url,image_urls,sku,is_published,created_at,updated_at")
             .order("created_at", { ascending: false });
           if (error) {
             throw new Error(
@@ -755,7 +852,8 @@
           item.className = "admin-item";
           const image = document.createElement("img");
           image.alt = "";
-          if (product.image_url) image.src = product.image_url;
+          const adminImages = Array.isArray(product.image_urls) && product.image_urls.length ? product.image_urls : (product.image_url ? [product.image_url] : []);
+          if (adminImages[0]) image.src = adminImages[0];
           image.onerror = () => image.removeAttribute("src");
 
           const details = document.createElement("div");
@@ -795,6 +893,7 @@
         $("currentImageText").textContent = "Puedes seleccionar una imagen desde tu dispositivo.";
         $("productImage").value = "";
         currentImageUrl = "";
+        currentImageUrls = [];
         hideStatus($("adminMessage"));
       }
 
@@ -809,9 +908,12 @@
         $("productDescription").value = product.descripcion || "";
         $("productPublished").checked = Boolean(product.is_published);
         $("productImage").value = "";
-        currentImageUrl = product.image_url || "";
-        $("currentImageText").textContent = currentImageUrl
-          ? "La imagen actual se conserva si no seleccionas otra."
+        currentImageUrls = Array.isArray(product.image_urls) && product.image_urls.length
+          ? product.image_urls.slice(0, 6)
+          : (product.image_url ? [product.image_url] : []);
+        currentImageUrl = currentImageUrls[0] || "";
+        $("currentImageText").textContent = currentImageUrls.length
+          ? "Este producto tiene " + currentImageUrls.length + " foto(s). Las nuevas se agregarán al final; máximo 6 en total."
           : "Este producto todavía no tiene imagen.";
         $("formTitle").textContent = "Editar producto";
         $("saveProductButton").textContent = "Guardar cambios";
@@ -828,7 +930,7 @@
         if (file.size > maxBytes) throw new Error("La imagen supera el límite recomendado de 8 MB.");
 
         const extension = (file.name.split(".").pop() || "jpg").toLowerCase().replace(/[^a-z0-9]/g, "");
-        const path = "catalogo/" + Date.now() + "-" + crypto.randomUUID() + "." + extension;
+        const path = currentUser.id + "/" + Date.now() + "-" + crypto.randomUUID() + "." + extension;
         const { data, error } = await supabaseClient.storage
           .from(STORAGE_BUCKET)
           .upload(path, file, { cacheControl: "3600", upsert: false, contentType: file.type });
@@ -856,14 +958,20 @@
           if (!Number.isFinite(price) || price < 0) throw new Error("El precio debe ser un número válido igual o mayor que cero.");
           if (!Number.isInteger(stock) || stock < 0) throw new Error("Las existencias deben ser un entero igual o mayor que cero.");
 
-          const file = $("productImage").files[0];
-          const imageUrl = await uploadProductImage(file);
+          const selectedFiles = Array.from($("productImage").files || []);
+          if (selectedFiles.length + currentImageUrls.length > 6) {
+            throw new Error("Puedes tener máximo 6 fotos por producto. Este producto ya tiene " + currentImageUrls.length + ". Selecciona " + Math.max(0, 6 - currentImageUrls.length) + " foto(s) o menos.");
+          }
+          const uploadedUrls = [];
+          for (const file of selectedFiles) uploadedUrls.push(await uploadProductImage(file));
+          const allImageUrls = [...currentImageUrls, ...uploadedUrls].slice(0, 6);
           const payload = {
             nombre: name,
             descripcion: $("productDescription").value.trim(),
             precio: price,
             stock: stock,
-            image_url: imageUrl || null,
+            image_url: allImageUrls[0] || null,
+            image_urls: allImageUrls,
             sku: $("productSku").value.trim() || null,
             is_published: $("productPublished").checked,
             updated_at: new Date().toISOString()
@@ -941,9 +1049,8 @@
       }
 
       // Eventos de interfaz.
-      $("adminNavButton").addEventListener("click", openAdmin);
-      $("backToStoreButton").addEventListener("click", () => { window.location.href = "./index.html"; });
-      $("adminLogo").addEventListener("click", (event) => { event.preventDefault(); window.location.href = "./index.html"; });
+      $("backToStoreButton").addEventListener("click", openStore);
+      $("adminLogo").addEventListener("click", (event) => { event.preventDefault(); openStore(); });
       $("loginForm").addEventListener("submit", handleLogin);
       $("logoutButton").addEventListener("click", logout);
       $("productForm").addEventListener("submit", saveProduct);
@@ -959,9 +1066,8 @@
         }
       });
 
-      // Al abrir admin.html, comprobar la sesión y mostrar el acceso o el panel autorizado.
-      checkExistingSession();
-      // Se conserva el cargador original para mantener intacta la lógica compartida.
+      // El catálogo público se consulta sin requerir inicio de sesión.
+      loadPublicCategories();
       loadPublicCatalog();
     })();
   </script>
