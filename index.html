@@ -134,21 +134,21 @@
       max-width: 760px;
       padding: 70px 24px;
       animation: rise .9s ease both;
-      background: rgba(255,253,248,.66);
-      border: 1px solid rgba(185,154,91,.30);
-      box-shadow: 0 18px 60px rgba(80,55,20,.10);
-      backdrop-filter: blur(3px);
+      background: transparent;
+      border: 0;
+      box-shadow: none;
+      backdrop-filter: none;
     }
     .hero-logo {
       display: block;
-      width: clamp(190px, 34vw, 270px);
-      height: clamp(190px, 34vw, 270px);
-      border-radius: 50%;
+      width: min(560px, 78vw);
+      height: clamp(210px, 34vw, 310px);
+      border-radius: 8px;
       object-fit: cover;
-      object-position: center;
-      margin: 0 auto 14px;
-      border: 2px solid rgba(185,154,91,.65);
-      box-shadow: 0 12px 35px rgba(80,55,20,.16);
+      object-position: center 55%;
+      margin: 22px auto 18px;
+      border: 1px solid rgba(197,161,90,.72);
+      box-shadow: 0 18px 48px rgba(0,0,0,.34);
     }
     .eyebrow {
       margin: 0 0 18px;
@@ -615,7 +615,38 @@
       .editorial-showcase{padding:64px 24px}
     }
 
-  </style>
+  
+    /* Portada VELOR: negro limpio, dorado y fotografía real de una manilla. */
+    .hero {
+      color: #fff;
+      background: #090909 !important;
+      text-align: center;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 18px;
+      border: 1px solid rgba(197,161,90,.34);
+      pointer-events: none;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      width: min(900px, 100%);
+      padding: 58px 24px;
+      background: transparent !important;
+      border: 0 !important;
+      box-shadow: none !important;
+      backdrop-filter: none !important;
+    }
+    .hero .eyebrow { color: #d7c18e; }
+    .hero-copy { color: #f0ece4; }
+    @media (max-width: 600px) {
+      .hero::before { inset: 9px; }
+      .hero-content { padding: 42px 18px; }
+      .hero-logo { width: min(82vw, 440px); height: 220px; }
+    }
+</style>
 </head>
 <body>
   <div class="announcement">Piezas para acompañarte todos los días · VELOR</div>
@@ -632,7 +663,7 @@
     <section class="hero">
       <div class="hero-content">
         <p class="eyebrow">Detalles que hablan por ti</p>
-        <img class="hero-logo" src="data:image/webp;base64,UklGRl4RAABXRUJQVlA4IFIRAABQYACdASrcANwAPt1kqVAopSy0qLMMspAbiWIIcAF5bdKyNt5wbIQtvem/cM87geMs1HAL3YE4BYH3xvzDd6XZls+aomeln/Dvbt84Yh8wuFC97u0nlc4SHVEAksw+vMDyBQhc+aSoVO0n6+/4pauu593F3XtuavTIxm0Hf8pwoFliNfIf3n1QK84VrkWi5Kin5L+/UKK+S2zE/2/O3f+En4pEGm+C34PTeJcZ/E9oaKyAvXoaNqiRy3YZf/i7eHNCv6F0RHG6L2GwieVHTE9X8Fmp6E7CCwuvP3WE2P/rHXYwSrdM9ZLTBYnt9/fPAxVP8Pwsx3iWB7FOVve8HaKS8oKx91/uIh8vTC5SGNlQCF+atOdWIc+nHvr0aqQhUyZmbToP1vgzfbMFNa3ktU8c9zu2f5aUsvDTZ9mh/k4X+y8TLP+XhbRVt36JXkGwM1IU7+D+CvBvxfLpkDPMVCuPoGLxSAYoAUOfyRs0BZHfgsOitW9NUEtunmTk0Ga+kGIErjjhn4UJ9rOPwSwY7kTxDBE6XIOD/sOWy15u0k7KagitCQAplZuCQJUrE7sI4rmr5pvPjKikMgACNY/g89hygoXlnXID7+NLl3Mjs++lmVvI5h14YzKJlur4xj7BFT8hqXlYYurYSrEy+7rA6grgMKNnH0QCTBB2jAyMsmRL+j4KnoCLQkd3ZvAO+xRa2qzidEiqzygstqQvYtQs+Ls7dOH1LWbXCKgQ7bymgDr4AxLmCZEdURUsTWc7nS5qc+41QoKsGIT/NEdFzC/wocrw8prBtGjB6akoVUCN61co/qvCw+rkQcSiMhHOtQmyOO+L3EOUfvCbhhEugoi2wmary6ERT5fc7TShVaXPQhSMYMD0MvvbJNyR1/GJXOOpx3hL+xgKs1kejtFltTum308QXtaZ+n3f9nt+P8nhIKdBVhTeGFpu8oZoV4WnX6EX+X3/T+u2JcOan4x9sfMQO0R9aw+LppQS8fSM5rnLWl3/EGH4vV+f4DT9r90BJFLTqRQkErX6dOViSCmP4AD+90Y93kdKlI1EViVV0qyiei2iSOzurqB1ci0/69l128JZ/4/pvmyPpvYgUzY5MbyrknuEzQn5R1tUjuwbeYga8zLSsersQ0TZjaO87XXMh0j16eNUB1/Oo0VPMd7BTrX7BNii8TnlnPxVKrpQ9Z05mOzz3sEcV0IgwZCFXBH/psqWeu1n3FdW80kOUi3tuceOOHkMkzZ5iiok0BN+f/y/q+VwvYBg0uU12kh5o+mCGb1VS8m4BU3dlxbydwXaQ5npZtRI8NFRr+AEvhbZCMyXnlH/Zk8vDooz92t+15hKlBH6fGTZC/LuF3erNuAL4sKTKFXebXg/4ucPOnhZ8pABWCAMAvHnUfrzmAwx2aMu9LHkHV1W1rEsZOaDGqVxQnotMy372pX1aWKMBsBAIC0ngqjTDI5hDpt4Eccl7tICRauqcZsloo4JLh0KqE+N4Szz+ECq2XeCVFupW12UwA7+vMbWcZVYbHzQjGULFCVevqk63NOcb8MbLmyyZtdJRGeXbLZAT1Efh0pOLEMVDmuHNHNqwEuzhPkEoTeGp4F7TJPodkBm3VayVQgePPxJ4xEkN8OXBYov+4jhl9gzBQa7KsF5pTKsZoDowoRYP11Q4mdlP0hwgu7pcp7JUD0DmcAiJxopyqkgSSG6jy5DvViydtTSQN/Klv6frEj88QGDR1zPaGSfHs6mcWynw0/mQTlbS/G109DnMJCF7p9X3xRNjLyok3LP+QmnOjI1b4vRwwFb5sdsQM0c5MHLlmax1t7hwuQJ0Ohql66eGlCxkbPY1QThNGHo5cu6AUKLD35QyqpE94gzSkA2mqel6I9GIGPsu0LPIBtO940AHZPr8RHrmXpKD5IdeNJWqXoJIjpzG1dkt58GVqkSVtZkz7p5EBDi9CSQHhJQopI51SUDNFmHhMmNuL5v52yV0gTSs/fu22kyF64HVNOxItnAOrDV7/FiXMZXnv9yDvH50y1G0W2jSqHeQlYwKMPhcPoQIJv87pj8DhhF6gmPhBs5H9ZwKvmlG7BWyD61fZrG7GZlIm4grrKsBvqo5QFMugqsesMHdEwT8BAPGurPFhMEtUxZxanlgzMBcAXU/POtKGpYXBH0eYiKBZ2XVeekwUZWx+985bYPFBVnMU8sLFpLcey1QAvWSm/GfNsT4e48pr1CxStNP981hONt3t7i6X56f0HZAGmr/ay9wx3m/cyGLBJn2JH0SshGxyKNTawqRTa2tqPm/8W4CGlmC5YPj8+l6BzoGmB6YZP/hz46hNfeAvawsYUxFR37Uhmy5BYBrsCIPMDlWTVAlfZG6UUJ6VO8l2tKCA0YlOqsVR2Uj5RZmtDOtbJWgD1JyecAMIGDtVrT1b7VkS0nUcYM4MGxoF+3j3Ms1RQ5QjBX1KxZLnjs7/5hvJbjjbV7BVRQ7tPgSfMU25s2Zf3bnzW28SIMc67dMM0E+HTR+DksoMiYpubcEHLIertjlPy8o674eiMBKpVpOg3+ywYGZlGqjBYRwb/ILUxpSHIapeMo/0ToRvSYl8XGNKM+y6lvi+ep0GXVzqxN5E2C9BheDExSAOrvYY7pS9naP2UgdzaPqHRma83WN/nbCCwGB+y5oo0ev5uGI+16a6XSW18qtzfdc99/+Z84WccZNMT0qvACOQ8asil6/oqK4AD7+0xjv2JXO0GvssIfrsWrbt2ziI9soarBi3H11AchNh29rgESMWCWbZhhHu15+c793lVZmV/UsMKEzNkiSKmZrmbs2EZn+QSWeOADfNc7bGH6t5wuOUoGFeXWwJKf/ym8oxNc8/zTv5H8zesiUGFAxF4/KlFFiggnbjrj+sovmwTNmRrtYjLZBvRyvEGwrTXX0ZUei/6dBH44rjeRno9QquRc7oxRgHNy5psiC30twkZa7oeBmG2VkfN01jbcZZai2RBe5MNFETYqNApZ+XnnLLsqixmI8dZVIibB3llyRlCwfOdMqj9WUvDHSjgzQig4vGIkTAlWYRSmnUCiJs6+wPJrMeo4D2BHaM3RWm9001lMQp3z6G+M6uGk/fERH2LobIj5+kKRA9uga1bRZCJUsUX2FxzeQ4UV+rgiOYLwejl/pAwE6kANeiWLdOZCdLallF1sMH6C1L8P3iDqhLuyjjSsOmGRiIIIcGKuEUpgZfUFeW8QH9dFzQYD45pzELi9V7gDFefA966lYC6YFz4/ExrnWwMASyc+uJ+qOusVPrztX87O3pdj0tP044ctbZaiWosayEqi1371yBJnDcf4IAalYVTjXbvbL/UP/8Po1Y/ThW7uiObexcp57i5++lIGSH2Toec9y1aU/JkaLWkmENjJXcgEmlUk8cnsOIyn103MHUtgbzLAIO8mN9Myz8b+cPjJe/uaK8HLpydtcButBikvP2KIS/u1NB7gOn49rcJaX+NvJLO8G8F17XxYHBLDrgEu9lt+uD0kyQC9CCDYYpp6gQ8qBwEnuL/UGWMoWMkuiCxy1CFoid2zsFntF/LYgvglKcipetIfbUfHEz5+/24QPOppk/1VKxHc0zSDhQ11GQ+rEZ0zpoMJqxls3/Ho66y4tkuTrsyo0YkNQKaWgtnAKvqDnMn3wDZLZ4xTzEJ4fPeNNTYuN6WzEG+H/UfWXmCSFdUof6+hotHoqvboelRr6vSKEfsP/BCa3N9F1oRWrqhDJR30md32fx2LpDKqXitxfWmFN6ZaySh82Cpshe2uOg3S3PlqRc9ISGnWc9r5ZodgBus9hOpEDmCEpxKyXepXU0niC5h9a/oaOam7NxDOwavfKXV6iFDyiz4hl2fZpxAVIgTpbyUaukSjK/UrBW1Gy+RB4gP3mCcbwGcjgNSMkqr+tC4Jmvq+f85z1Rk/Qw8Zr0pY/IPbS24X3YxGsXuFEk+TZ7uuaF7JecStUbCluG0m6dV1KoYdR2RRRakzQvBxnJcz/QLpb2QJ86T4dELfyE/3hI7qeZX8psZ36jLp8kxMsU97vf5J4UKKgzcs2aQu88Hmi4sCO6MQaB5xjgDr7v+9mEmJE0AclunaQgBTtVOiFQh0DZz9tF2Q+d7wZUY+m/8+D8fPQ8y0NIsXn0bynuqq/Ns8qM/pPuFqBxJlX1+72lmUjnwtAsZOnpap242WMHApUbRemQTfLS8GmEmi5WSJkWbakl/S/306rX24OvFtUP1zGamrs+MJ2lNpd0kCBe1F7uMxF8rx9RwNgxyCaMISX6Hcvtm3Lgxi4vR+UdTgimNdmpGhvVAb+QRUedUxsiqtw776X/rG8wApXhTeosuGEqRystTkp6Hdq596rxHhkJ9F5lNo9Ihz1GZGbISsPjoOQjqzv7LYDHp9JqFm2dpkYxvxCPcmTKP/90ycWeWByHfQtHkO78HWY9hBws2g17mgJKHa5Wvr7EoVvGRkKzeIYAeHmsOHbTpvEeDYdD1aU2twh8V/Dul6N/9sSwqFVRe8JvkLKr6ASJIpDNsiiyETTUWVcNi9WQb+voHu5PnSnYDI7DBWqRH2Il8YYfxIFJ9gTD8VMnvJQRbrbHrPQUJggZ3PaywqDtGbZAPS0IgMuHQoMOlDvg2KkNj/Nv+Q+IAVpZnKXEMSaIKTDsvKRrOltwxf4py6aNWVDEqiSN1iSG5LaOwEfyhUYEyRKy8HCpiXcEzHwzfm7HUqMARl6PRtMRSkPwCXKDprieeFEalQmzzC2trKnfAfde/3Jzuzw5q6iyLcWdv8QRCRbMqnJETwRv9z8iESOQWrtnwBFEOTE+eS4o+aoCru4hF67JhH6lbsoRWSk+UVFl4Hx8UXBf5nBWK5sbdlJNs1hirVONSBeRmeSdLAE3U2QLl/8tSGwEvJDGKh6oSt/PwBdv4s6p5mcy6fUAtvCjKK4U2XI3o+nE8w4K8L0nFryJYJ1ZpnATrJbzltTjew972BRWvriMvbTyKdqJCJQXX7tq18Rrp/QExiQtojHu/RkNnCwRhrWEqYx1T5Sa6D1/D51WU7vFGp6mBi2uAFXI5LAmfFQbmGGL8WVbKiYeqhp0EyieuvPH8SjKZ4p9yYs72SKRhy8WK/Xw2lo4V5fYiQ2jcskLOO0/ZeutrSwQz85hZpvfW6vfK1DReGrY4I9uA74sYLD2iYT3fqlSVOkiR0whU/ElbixH78oajeTg3MS0uT6gR7gVfuOKHOfgFiwxOY9EOv9V5gAheSIdF9ga8VPtuYVkQBf/usPi79q9AGmsgLyNArks7a3IFP0A0b6uBZYctSyn86b3TYghgd2PjhKoddU6kD9VhbRZR9itWOxhioIMRabJ6+El0eTHVzAyw+opqvuH2kOz4BPqXE9UmFR67psyG9BjKNPB3d5KIXaOtqUxAerM3/nx4ASnX5XXpVhLSpjsNhHmHuz/5kDzByhaBbho51nuDmjkHqI9Rrvj7HKtrGTDzuphKWB6d3Fk7QqihOKdTlJY+kWqAcjL3A78ThXNwI1ClHSYfmUOEW05S7NWIDQAOf6KG67igXf6206a3nOjnbCsD3rIqlKWOr+1lZpU2qYN8N0WFxacnF1eCG7Xmi43vi8CyRjEYt5o6l+PFMZYcuwAW8P+/qe6DjDJt7ywpFvQL2a3ycWOuyl8sy0oXa2IYzrG2bCreXoRvsk19NbwHI8jhZNpuGe3wBKn2eYak2b5hgQscizdIhfA59TuqvAuvBx8GaowiScWvTtYdhRXcAletm2cH5YViuRVWZT6F4SuyTgHuw5ZqOi8vnRBXnrQp742VmlbPqUtrJMy5POLgNnTo7dMXk60AJgJJR57IegPK/Jp+hJeUM9k2egXwujhSFs2OA+CkKQJSxARUkGXlm883S075OP7p/mz7ymN6GntryVMXyxBWzSA731CI3cPEVi9HHBnT6wGLhEoGcAAA=" alt="VELOR · Joyería y accesorios" loading="lazy" decoding="async">
+        <img class="hero-logo" src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=1400&q=85" alt="Manilla dorada de estilo elegante" loading="lazy" decoding="async">
         <p class="hero-copy">Joyería y accesorios con carácter. Piezas seleccionadas para expresar tu estilo con elegancia, autenticidad y sencillez.</p>
         <a class="button" href="#coleccion">Descubrir colección</a>
       </div>
