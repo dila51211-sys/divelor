@@ -765,6 +765,20 @@
     </div>
 
     <div class="admin-card hidden" id="dashboardPanel">
+      <section class="builder-admin" id="catalogAdminSection">
+        <h3>Agregar catálogo</h3>
+        <p style="font-size:12px;color:var(--muted)">Crea y organiza las categorías que aparecerán en la tienda. Después puedes asignar cada producto a una categoría.</p>
+        <form id="catalogCategoryForm" class="builder-admin-form">
+          <input id="catalogCategoryId" type="hidden">
+          <div><label for="catalogCategoryName">Nombre del catálogo</label><input id="catalogCategoryName" maxlength="100" required placeholder="Ej. Manillas"></div>
+          <div><label for="catalogCategoryImage">URL de imagen (opcional)</label><input id="catalogCategoryImage" type="url" placeholder="https://..."></div>
+          <div><label for="catalogCategoryOrder">Orden de aparición</label><input id="catalogCategoryOrder" type="number" min="0" step="1" value="0"></div>
+          <div><button class="button dark" id="catalogCategorySave" type="submit">Agregar catálogo</button> <button class="button outline" id="catalogCategoryCancel" type="button">Limpiar</button></div>
+        </form>
+        <div id="catalogCategoryMessage" class="admin-message" hidden></div>
+        <div id="catalogCategoryList"></div>
+      </section>
+
       <div class="admin-form">
         <h2 id="formTitle">Agregar producto</h2>
         <form id="productForm">
@@ -785,6 +799,10 @@
             <div class="field">
               <label for="productStock">Unidades disponibles</label>
               <input id="productStock" type="number" min="0" step="1" required>
+            </div>
+            <div class="field full">
+              <label for="productCategory">Catálogo / categoría (opcional)</label>
+              <select id="productCategory"><option value="">Sin categoría</option></select>
             </div>
             <div class="field full">
               <label for="productDescription">Descripción</label>
@@ -906,6 +924,7 @@
       let currentImageUrl = "";
       let currentImageUrls = [];
       let publicCategories = [];
+      let adminCategories = [];
       let publicProducts = [];
       let activeCategoryId = "";
       let builderOptions = [];
@@ -1328,6 +1347,7 @@
         $("dashboardPanel").classList.remove("hidden");
         $("logoutButton").classList.remove("hidden");
         loadBuilderAdminOptions();
+        loadAdminCategories();
       }
 
       function loginError(message) {
@@ -1415,7 +1435,7 @@
         try {
           const { data, error } = await supabaseClient
             .from("productos")
-            .select("id,nombre,descripcion,precio,stock,image_url,image_urls,sku,is_published,created_at,updated_at")
+            .select("id,nombre,descripcion,precio,stock,image_url,image_urls,sku,is_published,category_id,created_at,updated_at")
             .order("created_at", { ascending: false });
           if (error) {
             throw new Error(
@@ -1481,6 +1501,7 @@
         $("productForm").reset();
         $("productId").value = "";
         $("productPublished").checked = true;
+        if ($("productCategory")) $("productCategory").value = "";
         $("formTitle").textContent = "Agregar producto";
         $("saveProductButton").textContent = "Guardar producto";
         $("currentImageText").textContent = "Puedes seleccionar una imagen desde tu dispositivo.";
@@ -1499,6 +1520,7 @@
         $("productPrice").value = product.precio ?? 0;
         $("productStock").value = product.stock ?? 0;
         $("productDescription").value = product.descripcion || "";
+        $("productCategory").value = product.category_id || "";
         $("productPublished").checked = Boolean(product.is_published);
         $("productImage").value = "";
         currentImageUrls = Array.isArray(product.image_urls) && product.image_urls.length
@@ -1608,6 +1630,7 @@
             image_url: allImageUrls[0] || null,
             image_urls: allImageUrls,
             sku: $("productSku").value.trim() || null,
+            category_id: $("productCategory").value || null,
             is_published: $("productPublished").checked,
             updated_at: new Date().toISOString()
           };
@@ -1719,6 +1742,79 @@
         const message=["Hola, quiero que me armes una manilla con lo que escogí:","",...lines,"",`Total: ${builderFormat(total)}`].join("\n");
         window.open("https://wa.me/573023495009?text="+encodeURIComponent(message),"_blank","noopener,noreferrer");
       });
+      function resetCatalogCategoryForm() {
+        $("catalogCategoryForm").reset();
+        $("catalogCategoryId").value = "";
+        $("catalogCategoryOrder").value = "0";
+        $("catalogCategorySave").textContent = "Agregar catálogo";
+        if ($("catalogCategoryMessage")) { $("catalogCategoryMessage").hidden = true; $("catalogCategoryMessage").textContent = ""; }
+      }
+
+      async function loadAdminCategories() {
+        const list = $("catalogCategoryList");
+        if (!list) return;
+        list.textContent = "Cargando catálogos…";
+        try {
+          const { data, error } = await supabaseClient.from("categorias")
+            .select("id,nombre,image_url,orden").order("orden", { ascending: true }).order("nombre", { ascending: true });
+          if (error) throw error;
+          adminCategories = data || [];
+          const select = $("productCategory");
+          const selected = select.value;
+          select.replaceChildren(new Option("Sin categoría", ""));
+          adminCategories.forEach(category => select.add(new Option(category.nombre, String(category.id))));
+          if (adminCategories.some(category => String(category.id) === String(selected))) select.value = selected;
+          list.replaceChildren();
+          adminCategories.forEach(category => {
+            const row = document.createElement("div"); row.className = "builder-admin-row";
+            const info = document.createElement("span"); info.textContent = `${category.nombre} · Orden ${Number(category.orden) || 0}`;
+            const actions = document.createElement("span");
+            const edit = document.createElement("button"); edit.type = "button"; edit.className = "button outline small"; edit.textContent = "Editar";
+            edit.addEventListener("click", () => {
+              $("catalogCategoryId").value = category.id;
+              $("catalogCategoryName").value = category.nombre || "";
+              $("catalogCategoryImage").value = category.image_url || "";
+              $("catalogCategoryOrder").value = category.orden ?? 0;
+              $("catalogCategorySave").textContent = "Guardar cambios";
+              $("catalogAdminSection").scrollIntoView({ behavior: "smooth", block: "center" });
+            });
+            const del = document.createElement("button"); del.type = "button"; del.className = "button outline small"; del.textContent = "Eliminar";
+            del.addEventListener("click", async () => {
+              if (!confirm(`¿Eliminar el catálogo «${category.nombre}»? Si tiene productos asignados, Supabase puede impedirlo.`)) return;
+              const { error } = await supabaseClient.from("categorias").delete().eq("id", category.id);
+              if (error) { showStatus($("catalogCategoryMessage"), "No se pudo eliminar. Puede que tenga productos asignados: " + error.message, true); return; }
+              await loadAdminCategories(); await loadPublicCategories(); await loadPublicCatalog();
+            });
+            actions.append(edit, del); row.append(info, actions); list.append(row);
+          });
+          if (!adminCategories.length) list.textContent = "Todavía no has creado catálogos.";
+        } catch (error) {
+          list.textContent = "No se pudieron cargar los catálogos: " + error.message;
+        }
+      }
+
+      $("catalogCategoryForm").addEventListener("submit", async event => {
+        event.preventDefault();
+        const button = $("catalogCategorySave"); button.disabled = true;
+        try {
+          const nombre = $("catalogCategoryName").value.trim();
+          const orden = Number($("catalogCategoryOrder").value || 0);
+          if (!nombre) throw new Error("Escribe el nombre del catálogo.");
+          if (!Number.isInteger(orden) || orden < 0) throw new Error("El orden debe ser un número entero igual o mayor que cero.");
+          const payload = { nombre, image_url: $("catalogCategoryImage").value.trim() || null, orden };
+          const id = $("catalogCategoryId").value;
+          const result = id
+            ? await supabaseClient.from("categorias").update(payload).eq("id", id)
+            : await supabaseClient.from("categorias").insert(payload);
+          if (result.error) throw result.error;
+          showStatus($("catalogCategoryMessage"), id ? "Catálogo actualizado." : "Catálogo agregado.");
+          resetCatalogCategoryForm(); await loadAdminCategories(); await loadPublicCategories(); await loadPublicCatalog();
+        } catch (error) {
+          showStatus($("catalogCategoryMessage"), error.message || "No se pudo guardar el catálogo.", true);
+        } finally { button.disabled = false; }
+      });
+      $("catalogCategoryCancel").addEventListener("click", resetCatalogCategoryForm);
+
       function resetBuilderAdminForm(){$("builderAdminForm").reset();$("builderOptionId").value="";$("builderOptionActive").checked=true;$("builderOptionStock").value="0";$("builderOptionSave").textContent="Guardar material";editingBuilderOptionId=null;$("builderOptionImagePreview").replaceChildren();}
       async function uploadBuilderOptionImage(file){
         if(!file)return null;
